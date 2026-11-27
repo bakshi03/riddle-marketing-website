@@ -50,9 +50,19 @@ import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 
 <style>
   .hero {
+    display: flex;
+    flex-direction: column;
+    /* Fill the screen: viewport minus the 72px sticky header. */
+    min-height: calc(100vh - 72px);
+    min-height: calc(100dvh - 72px);
     overflow: hidden;
   }
   .hero-inner {
+    width: 100%;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     padding-block: clamp(28px, 5vw, 64px) clamp(48px, 7vw, 100px);
   }
 
@@ -118,6 +128,11 @@ import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
     justify-content: flex-end;
   }
   @media (max-width: 859.98px) {
+    .hero {
+      /* also clear the fixed bottom mobile bar (72px + safe area). */
+      min-height: calc(100vh - 144px);
+      min-height: calc(100dvh - 144px - env(safe-area-inset-bottom));
+    }
     .hero-foot {
       flex-direction: column;
       align-items: stretch;
