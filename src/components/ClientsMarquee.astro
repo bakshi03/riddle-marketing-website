@@ -1,35 +1,47 @@
 ---
-import { Image } from 'astro:assets';
-import logo21cutz from '../assets/img/logo-21cutz.png';
-import logoScaffrent from '../assets/img/logo-scaffrent.png';
-import logoHairsupply from '../assets/img/logo-hairsupply28.jpg';
+// "Работим с" — the platforms and tools we work with every day. Logos render
+// greyscale and lift to full colour on hover. The set is tiled so the strip
+// fills wide screens and loops seamlessly (translateX -50% over an even number
+// of sets lands on an identical frame).
+import logoGoogleAds from '../assets/img/logo-google-ads.png';
+import logoMeta from '../assets/img/logo-meta.svg';
+import logoLooker from '../assets/img/logo-looker-studio.svg';
+import logoGa4 from '../assets/img/logo-ga4.svg';
+import logoWordpress from '../assets/img/logo-wordpress.png';
+import logoWoo from '../assets/img/logo-woocommerce.svg';
+import logoShopify from '../assets/img/logo-shopify.svg';
+import logoBrevo from '../assets/img/logo-brevo.svg';
 
 const logos = [
-  { src: logo21cutz, alt: '21cutz', cls: 'cutz' },
-  { src: logoScaffrent, alt: 'Scaff-Rent', cls: 'scaffrent' },
-  { src: logoHairsupply, alt: 'HairSupply28', cls: 'hairsupply' },
+  { src: logoGoogleAds, alt: 'Google Ads', cls: 'wide' },
+  { src: logoMeta, alt: 'Meta Ads', cls: 'wide' },
+  { src: logoLooker, alt: 'Looker Studio', cls: 'mark' },
+  { src: logoGa4, alt: 'Google Analytics 4', cls: 'mark' },
+  { src: logoWordpress, alt: 'WordPress', cls: 'wide' },
+  { src: logoWoo, alt: 'WooCommerce', cls: 'mark' },
+  { src: logoShopify, alt: 'Shopify', cls: 'mark' },
+  { src: logoBrevo, alt: 'Brevo', cls: 'mark' },
 ];
-// Tile the three logos so the strip fills wide screens and loops seamlessly
-// (translateX -50% over an even number of sets lands on an identical frame).
-const sets = 6;
+const sets = 3;
 const items = Array.from({ length: sets }, (_, i) => i).flatMap((i) =>
   logos.map((l) => ({ ...l, first: i === 0 }))
 );
 ---
 
-<section class="clients" aria-label="Работим с">
+<section class="clients" aria-label="Инструменти, с които работим">
   <p class="clients-label">Работим с</p>
   <div class="marquee">
     <ul class="track">
       {
         items.map((l) => (
           <li class="logo-slot" aria-hidden={l.first ? undefined : 'true'}>
-            <Image
-              src={l.src}
+            <img
+              src={l.src.src}
+              width={l.src.width}
+              height={l.src.height}
               alt={l.first ? l.alt : ''}
-              width={240}
-              height={96}
               loading="lazy"
+              decoding="async"
               class:list={['logo-img', l.cls]}
             />
           </li>
@@ -75,7 +87,7 @@ const items = Array.from({ length: sets }, (_, i) => i).flatMap((i) =>
     align-items: center;
     gap: clamp(36px, 5vw, 72px);
     width: max-content;
-    animation: marquee 48s linear infinite;
+    animation: marquee 42s linear infinite;
   }
   .marquee:hover .track {
     animation-play-state: paused;
@@ -92,16 +104,14 @@ const items = Array.from({ length: sets }, (_, i) => i).flatMap((i) =>
   }
   .logo-img {
     width: auto;
-    height: 30px;
+    height: 28px;
     object-fit: contain;
     filter: grayscale(1);
-    opacity: 0.62;
+    opacity: 0.6;
     transition: filter 0.3s var(--ease), opacity 0.3s var(--ease);
   }
-  .logo-img.cutz {
-    height: 40px;
-  }
-  .logo-img.hairsupply {
+  /* Square brand marks read a touch larger than wordmarks at the same height. */
+  .logo-img.mark {
     height: 34px;
   }
   .logo-slot:hover .logo-img {

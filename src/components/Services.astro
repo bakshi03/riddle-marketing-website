@@ -1,0 +1,121 @@
+---
+// Homepage services overview — a compact grid of what we offer, each linking
+// through to the full /uslugi/ page. Deliberately high-level (no per-client
+// depth): the tools strip shows what we work with, this shows what we do.
+const icons: Record<string, string> = {
+  globe:
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg>',
+  pin:
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+  search:
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.3-3.3"/></svg>',
+  social:
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8 8 0 0 1-8 8 8.3 8.3 0 0 1-3.6-.8L3 20l1.3-6.4A8 8 0 1 1 21 11.5z"/></svg>',
+  chart:
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="m7 14 3-4 3 3 5-6"/></svg>',
+};
+
+const services = [
+  { t: 'Сайт и лендинг страници', l: 'Бърз сайт, който превръща посетителите в клиенти.', icon: 'globe' },
+  { t: 'Google бизнес профил', l: 'Да ви намират в Google и в Maps наблизо.', icon: 'pin' },
+  { t: 'Реклами в Google', l: 'Показвате се точно когато клиентите ви търсят.', icon: 'search' },
+  { t: 'Реклами във Facebook и Instagram', l: 'Достигате до нови клиенти с Meta реклами.', icon: 'social' },
+  { t: 'Проследяване и измерване', l: 'Табло на живо — виждате откъде идва всеки клиент.', icon: 'chart' },
+];
+---
+
+<section class="services">
+  <div class="services-inner container">
+    <div class="services-head">
+      <p class="eyebrow" data-reveal>Услуги</p>
+      <h2 data-reveal>Какво правим за вас.</h2>
+      <p class="services-sub" data-reveal>
+        Всяка услуга се взима отделно, без пакети — комбинираме само това, което ви носи клиенти.
+      </p>
+    </div>
+
+    <ul class="svc-grid">
+      {
+        services.map((s) => (
+          <li class="svc" data-reveal>
+            <span class="svc-ico" aria-hidden="true" set:html={icons[s.icon]} />
+            <h3>{s.t}</h3>
+            <p>{s.l}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="services-foot" data-reveal>
+      <a class="svc-link" href="/uslugi/">Вижте всички услуги →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-inner {
+    padding-block: clamp(56px, 8vw, 104px);
+  }
+  .services-head {
+    max-width: 640px;
+  }
+  .services-head h2 {
+    margin: 10px 0 0;
+  }
+  .services-sub {
+    margin: 14px 0 0;
+    font-size: var(--t-lg);
+    line-height: 1.5;
+    color: var(--ink-70);
+  }
+  .svc-grid {
+    list-style: none;
+    margin: clamp(32px, 4vw, 48px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: clamp(14px, 1.6vw, 20px);
+  }
+  .svc {
+    border: 1px solid var(--line);
+    border-radius: var(--r-md, 16px);
+    padding: clamp(20px, 2.4vw, 28px);
+    background: var(--surface, transparent);
+    transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .svc:hover {
+    border-color: color-mix(in srgb, var(--ink) 28%, var(--line));
+    transform: translateY(-2px);
+  }
+  .svc-ico {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--tint);
+    color: var(--ink);
+  }
+  .svc h3 {
+    margin: 16px 0 0;
+    font-size: var(--t-lg);
+    line-height: 1.25;
+  }
+  .svc p {
+    margin: 8px 0 0;
+    color: var(--ink-70);
+    line-height: 1.5;
+  }
+  .services-foot {
+    margin-top: clamp(28px, 3.5vw, 40px);
+  }
+  .svc-link {
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    text-underline-offset: 4px;
+  }
+  .svc-link:hover {
+    text-decoration: underline;
+  }
+</style>
