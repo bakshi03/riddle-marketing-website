@@ -9,20 +9,20 @@
   /* --- color ------------------------------------------------------------ */
   --bg: #fbfaf7;              /* the single neutral background            */
   --tint: #f0ece2;           /* the one soft tint (alternating sections)  */
-  --ink: #16150f;            /* the one dark ink: text + dark sections    */
-  --ink-70: #45443c;         /* muted ink on light — passes AA on --bg    */
-  --ink-55: #5a584e;         /* softest ink still AA for body on --bg     */
+  --ink: #1e2b24;            /* the one dark ink: dark green — text + dark sections */
+  --ink-70: #3b463f;         /* muted ink on light — passes AA on --bg    */
+  --ink-55: #566058;         /* softest ink still AA for body on --bg     */
   --on-ink: #f4f1ea;         /* text on the dark ink                      */
   --on-ink-mut: #b9b5a8;     /* muted text on the dark ink (AA)           */
-  --line: rgba(22, 21, 15, 0.14);   /* hairline on light                  */
-  --line-strong: rgba(22, 21, 15, 0.28);
+  --line: rgba(30, 43, 36, 0.14);   /* hairline on light                  */
+  --line-strong: rgba(30, 43, 36, 0.28);
   --line-on-ink: rgba(244, 241, 234, 0.2);
 
   /* The accent is reserved for the primary call to action. Nothing else
      on the page may use it, so the booking button is the loudest element. */
   --accent: #f5c21f;
   --accent-press: #e7b212;
-  --accent-ink: #1a1710;     /* text on the accent (AA, ~11:1)            */
+  --accent-ink: #13211b;     /* text on the accent (dark green, AA)       */
 
   /* --- spacing (8px scale) ---------------------------------------------- */
   --s-1: 4px;

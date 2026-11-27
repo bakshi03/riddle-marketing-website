@@ -11,7 +11,7 @@ import { faq } from '../data/faq';
 
 <Base
   title="Контакт: 0897 853 219 | Riddle Marketing"
-  description="Обадете се на 0897 853 219 или запазете безплатен 30-минутен разговор. Говорите директно с хората, които ще работят по вашия бизнес."
+  description="Обадете се на 0897 853 219 или запазете безплатен 30-минутен разговор. Говорите директно с хората, които ще работят по Вашия бизнес."
 >
   <Header current="contact" />
 
@@ -31,10 +31,10 @@ import { faq } from '../data/faq';
       </div>
       <div class="card">
         <h2>Какво става в тези 30 минути</h2>
-        <p>Разказвате ни за бизнеса и откъде идват клиентите ви сега.</p>
-        <p>Отваряме заедно сайта и профила ви в Google.</p>
-        <p>Казваме ви какво бихме направили първо и какво не ви трябва.</p>
-        <p>Разговорът е безплатен. Ако не можем да помогнем, ще ви го кажем.</p>
+        <p>Разказвате ни за бизнеса и откъде идват клиентите Ви сега.</p>
+        <p>Отваряме заедно сайта и профила Ви в Google.</p>
+        <p>Казваме Ви какво бихме направили първо и какво не Ви трябва.</p>
+        <p>Разговорът е безплатен. Ако не можем да помогнем, ще Ви го кажем.</p>
       </div>
     </div>
   </section>
@@ -44,8 +44,8 @@ import { faq } from '../data/faq';
       <section class="lead">
         <div class="lead-inner">
           <div class="lead-head">
-            <h2>Безплатен преглед на профила и сайта ви.</h2>
-            <p>Изпратете ни линк. Ще ви кажем какво бихме подобрили първо.</p>
+            <h2>Безплатен преглед на профила и сайта Ви.</h2>
+            <p>Изпратете ни линк. Ще Ви кажем какво бихме подобрили първо.</p>
           </div>
           <form class="lead-form" id="lead-form" data-endpoint={FORM_ENDPOINT}>
             <label>
@@ -57,7 +57,7 @@ import { faq } from '../data/faq';
               <input type="tel" name="phone" required autocomplete="tel" />
             </label>
             <label>
-              <span>Линк към сайта или профила ви</span>
+              <span>Линк към сайта или профила Ви</span>
               <input type="url" name="link" required placeholder="https://" />
             </label>
             <label class="lead-consent">
@@ -95,7 +95,7 @@ import { faq } from '../data/faq';
         fetch(form.dataset.endpoint!, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
           .then(() => {
             form.reset();
-            status.textContent = 'Получихме данните. Ще се свържем с вас до един работен ден.';
+            status.textContent = 'Получихме данните. Ще се свържем с Вас до един работен ден.';
             status.hidden = false;
             const g = (window as any).gtag;
             if (typeof g === 'function') g('event', 'generate_lead', { page_path: location.pathname });

@@ -1,9 +1,9 @@
 ---
 // Shared structure of the five service pages: headline and opening line,
 // CTA and phone, one real client example, "Какво получавате", "Как протича",
-// "Кога не ви трябва", FAQ. The final CTA comes from the Footer band.
+// "Кога не Ви трябва", FAQ. The final CTA comes from the Footer band.
 // The example image is passed through the default slot (art direction stays
-// in each page); the optional "extra" slot renders after "Кога не ви трябва".
+// in each page); the optional "extra" slot renders after "Кога не Ви трябва".
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -107,7 +107,7 @@ const calUrl = BOOKING_URL;
 
   <section class="sv-not">
     <div class="sv-not-inner">
-      <h2>Кога не ви трябва</h2>
+      <h2>Кога не Ви трябва</h2>
       {
         whenNot ? (
           <div class="sv-not-case">
@@ -117,7 +117,7 @@ const calUrl = BOOKING_URL;
         ) : (
           <div class="sv-not-case">
             <p class="situation">
-              <Placeholder note="кога не ви трябва тази услуга, с кратка присъда" />
+              <Placeholder note="кога не Ви трябва тази услуга, с кратка присъда" />
             </p>
           </div>
         )
