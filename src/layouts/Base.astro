@@ -124,6 +124,7 @@ const jsonLd = {
     <slot />
     <ConsentBanner />
     <Booking />
+    <div class="cursor-ring" data-cursor aria-hidden="true"></div>
     <script is:inline>
       // Interaction tracking. Every CTA / contact click is pushed to the
       // dataLayer with the names the GTM container listens for
@@ -216,5 +217,78 @@ const jsonLd = {
         });
       })();
     </script>
+    <script is:inline>
+      // Trailing cursor ring: a soft circle that eases toward the pointer and
+      // swells over interactive elements. mix-blend-mode keeps it legible on any
+      // background. Desktop fine-pointer only; off under reduced motion.
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        var ring = document.querySelector('[data-cursor]');
+        if (!ring) return;
+        var mx = window.innerWidth / 2, my = window.innerHeight / 2, x = mx, y = my, on = false;
+        window.addEventListener('pointermove', function (e) {
+          if (e.pointerType && e.pointerType !== 'mouse') return;
+          mx = e.clientX; my = e.clientY;
+          if (!on) { on = true; x = mx; y = my; ring.classList.add('is-active'); }
+        }, { passive: true });
+        document.addEventListener('mouseleave', function () { on = false; ring.classList.remove('is-active'); });
+        document.addEventListener('mouseenter', function () { on = true; ring.classList.add('is-active'); });
+        var hoverSel = 'a[href], button, [data-cal-link], [data-magnetic], input, textarea, select, [role="button"]';
+        document.addEventListener('pointerover', function (e) {
+          var t = e.target && e.target.closest ? e.target.closest(hoverSel) : null;
+          ring.classList.toggle('is-hover', !!t);
+        });
+        window.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
+        window.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
+        (function loop() {
+          x += (mx - x) * 0.18;
+          y += (my - y) * 0.18;
+          ring.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+          requestAnimationFrame(loop);
+        })();
+      })();
+    </script>
+    <style>
+      .cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 30px;
+        height: 30px;
+        margin: -15px 0 0 -15px;
+        border: 1.5px solid #fff;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: difference;
+        opacity: 0;
+        transform: translate3d(-100px, -100px, 0);
+        transition: width 0.22s var(--ease), height 0.22s var(--ease),
+          margin 0.22s var(--ease), background-color 0.22s var(--ease), opacity 0.3s ease;
+        will-change: transform;
+      }
+      .cursor-ring.is-active {
+        opacity: 1;
+      }
+      .cursor-ring.is-hover {
+        width: 56px;
+        height: 56px;
+        margin: -28px 0 0 -28px;
+        background: rgba(255, 255, 255, 0.16);
+      }
+      .cursor-ring.is-down {
+        width: 22px;
+        height: 22px;
+        margin: -11px 0 0 -11px;
+      }
+      /* Touch / coarse pointers never see it. */
+      @media (hover: none), (pointer: coarse) {
+        .cursor-ring { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cursor-ring { display: none; }
+      }
+    </style>
   </body>
 </html>

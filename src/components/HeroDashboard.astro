@@ -2,9 +2,10 @@
 // A believable "client results" dashboard rendered on a phone — no screenshot,
 // all CSS/SVG. A headline KPI counts up, a trend line draws in, channel rows
 // show where clients come from, and a "new enquiry" toast slides in on a loop.
-// Everything is sized in container-query units so the whole thing scales with
-// the phone, which itself is capped to a fraction of the viewport — so the hero
-// always fits one screen. Numbers are illustrative and labelled "Примерно табло".
+// The whole thing scales from one number: .phone font-size (tied to the phone
+// height, which is capped to a fraction of the viewport), and every inner size
+// is in em — so it stays crisp at any size and the hero always fits one screen.
+// Numbers are illustrative and labelled "Примерно табло".
 const channels = [
   { label: 'Google реклами', pct: 58, cls: 'c-google' },
   { label: 'Meta реклами', pct: 29, cls: 'c-meta' },
@@ -100,38 +101,39 @@ const area = `0,40 ${line} ${chartW},40`;
   }
   .phone {
     position: relative;
-    /* Capped to a fraction of the viewport so the hero fits one screen. */
+    /* Height is capped to a fraction of the viewport so the hero fits one
+       screen; font-size tracks the height and drives every inner size (em). */
     height: clamp(300px, 44dvh, 480px);
+    font-size: clamp(6.8px, 1dvh, 10.9px);
     width: auto;
     aspect-ratio: 10 / 19.5;
     background: #0e1512;
-    border-radius: 11cqw;
-    padding: 3.5cqw;
+    border-radius: 3.2em;
+    padding: 0.9em;
     box-shadow: var(--shadow), inset 0 0 0 2px rgba(255, 255, 255, 0.06);
   }
   .phone-notch {
     position: absolute;
-    top: 3.5cqw;
+    top: 0.9em;
     left: 50%;
     transform: translateX(-50%);
     width: 42%;
-    height: 6cqw;
+    height: 1.6em;
     background: #0e1512;
-    border-radius: 0 0 4cqw 4cqw;
+    border-radius: 0 0 1.4em 1.4em;
     z-index: 3;
   }
   .screen {
     position: relative;
     height: 100%;
-    container-type: size;
-    border-radius: 8cqw;
+    border-radius: 2.4em;
     background: linear-gradient(180deg, #141c18, #10181f 60%, #0f1613);
     color: var(--on-ink);
-    padding: 7cqh 5.5cqw 5cqh;
+    padding: 2.2em 1.6em 1.6em;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 3.4cqh;
+    gap: 1.1em;
   }
   .scr-top {
     display: flex;
@@ -141,106 +143,107 @@ const area = `0,40 ${line} ${chartW},40`;
   .live {
     display: inline-flex;
     align-items: center;
-    gap: 1.4cqh;
-    font-size: 3.1cqh;
+    gap: 0.55em;
+    font-size: 1.15em;
     font-weight: 600;
     color: #cfe9d6;
   }
   .live .dot {
-    width: 1.8cqh;
-    height: 1.8cqh;
+    width: 0.72em;
+    height: 0.72em;
     border-radius: 50%;
     background: #46d17f;
     animation: pulse 2.4s ease-out infinite;
   }
   @keyframes pulse {
     0% { box-shadow: 0 0 0 0 rgba(70, 209, 127, 0.5); }
-    70%, 100% { box-shadow: 0 0 0 1.8cqh rgba(70, 209, 127, 0); }
+    70%, 100% { box-shadow: 0 0 0 0.7em rgba(70, 209, 127, 0); }
   }
   .scr-label {
-    font-size: 2.7cqh;
+    font-size: 1.05em;
     font-weight: 600;
     color: rgba(244, 241, 234, 0.55);
     background: rgba(244, 241, 234, 0.08);
-    padding: 0.7cqh 2.2cqw;
+    padding: 0.28em 0.75em;
     border-radius: 999px;
   }
 
   .kpi {
     display: flex;
     flex-direction: column;
-    gap: 0.6cqh;
+    gap: 0.3em;
   }
   .kpi-label {
-    font-size: 3cqh;
+    font-size: 1.15em;
     color: rgba(244, 241, 234, 0.62);
   }
   .kpi-row {
     display: flex;
     align-items: baseline;
-    gap: 2.4cqw;
+    gap: 0.7em;
   }
   .kpi-value {
-    font-size: 9.5cqh;
+    font-size: 4em;
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
   .kpi-delta {
-    font-size: 3cqh;
+    font-size: 1.15em;
     font-weight: 700;
     color: #7ee6a6;
   }
   .kpi-sub {
-    font-size: 2.6cqh;
+    font-size: 0.95em;
     color: rgba(244, 241, 234, 0.45);
   }
 
   .chart {
     background: rgba(244, 241, 234, 0.06);
     border: 1px solid rgba(244, 241, 234, 0.08);
-    border-radius: 4cqw;
-    padding: 2.6cqh 3cqw;
+    border-radius: 1.2em;
+    padding: 1em 1.1em;
     display: flex;
     flex-direction: column;
-    gap: 1.6cqh;
+    gap: 0.7em;
   }
   .chart-head {
     display: flex;
     justify-content: space-between;
-    font-size: 2.7cqh;
+    font-size: 1.05em;
     color: rgba(244, 241, 234, 0.55);
   }
   .chart-up { color: #46d17f; }
   .chart-svg {
     width: 100%;
-    height: 14cqh;
+    height: 5.2em;
     display: block;
   }
+
   .channels {
     display: flex;
     flex-direction: column;
-    gap: 2.2cqh;
+    gap: 0.85em;
   }
   .chan {
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
-    column-gap: 2.4cqw;
-    font-size: 2.8cqh;
+    column-gap: 0.9em;
+    font-size: 1.1em;
     color: rgba(244, 241, 234, 0.72);
   }
   .chan-dot {
-    width: 2cqh;
-    height: 2cqh;
+    width: 0.75em;
+    height: 0.75em;
     border-radius: 50%;
     grid-row: 1;
   }
   .chan-label { grid-row: 1; }
   .chan-bar {
     grid-column: 1 / -1;
-    height: 1.5cqh;
+    height: 0.6em;
     border-radius: 999px;
     background: rgba(244, 241, 234, 0.1);
     overflow: hidden;
@@ -269,58 +272,58 @@ const area = `0,40 ${line} ${chartW},40`;
 
   .noti {
     position: absolute;
-    left: 5.5cqw;
-    right: 5.5cqw;
-    bottom: 4cqh;
+    left: 1.6em;
+    right: 1.6em;
+    bottom: 1.4em;
     display: flex;
     align-items: center;
-    gap: 2.6cqw;
-    padding: 2.2cqh 3cqw;
-    background: rgba(18, 26, 22, 0.9);
+    gap: 0.9em;
+    padding: 0.9em 1.1em;
+    background: rgba(18, 26, 22, 0.92);
     backdrop-filter: blur(6px);
     border: 1px solid rgba(70, 209, 127, 0.3);
-    border-radius: 4cqw;
+    border-radius: 1.4em;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-    transform: translateY(160%);
+    transform: translateY(170%);
     opacity: 0;
   }
   .noti.show { animation: noti-cycle 5.2s var(--ease) both; }
   @keyframes noti-cycle {
-    0% { transform: translateY(160%); opacity: 0; }
+    0% { transform: translateY(170%); opacity: 0; }
     10%, 82% { transform: translateY(0); opacity: 1; }
-    100% { transform: translateY(160%); opacity: 0; }
+    100% { transform: translateY(170%); opacity: 0; }
   }
   .noti-ico {
     flex: 0 0 auto;
-    width: 7cqh;
-    height: 7cqh;
+    width: 2.6em;
+    height: 2.6em;
     display: grid;
     place-items: center;
-    border-radius: 2.6cqw;
+    border-radius: 0.9em;
     background: rgba(70, 209, 127, 0.18);
     color: #7ee6a6;
   }
-  .noti-ico svg { width: 3.6cqh; height: 3.6cqh; }
+  .noti-ico svg { width: 1.4em; height: 1.4em; }
   .noti-text {
     display: flex;
     flex-direction: column;
     line-height: 1.2;
     margin-right: auto;
   }
-  .noti-text strong { font-size: 3cqh; }
-  .noti-text span { font-size: 2.5cqh; color: rgba(244, 241, 234, 0.6); }
-  .noti-time { font-size: 2.3cqh; color: rgba(244, 241, 234, 0.5); }
+  .noti-text strong { font-size: 1.15em; }
+  .noti-text span { font-size: 0.95em; color: rgba(244, 241, 234, 0.6); }
+  .noti-time { font-size: 0.9em; color: rgba(244, 241, 234, 0.5); }
 
   .visual-cap {
     font-size: var(--t-xs);
     color: var(--ink-70);
   }
 
-  /* Animated line draw */
+  /* Animated line draw + area fade */
   @media (prefers-reduced-motion: no-preference) {
     .chart-line {
-      stroke-dasharray: 220;
-      stroke-dashoffset: 220;
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
       animation: draw 1.3s var(--ease-out) 0.3s forwards;
     }
     .chart-area { opacity: 0; animation: fade 0.8s ease 1s forwards; }
@@ -331,6 +334,7 @@ const area = `0,40 ${line} ${chartW},40`;
   @media (max-width: 859.98px) {
     .phone {
       height: clamp(260px, 32dvh, 360px);
+      font-size: clamp(5.9px, 0.73dvh, 8.2px);
     }
   }
   @media (prefers-reduced-motion: reduce) {
