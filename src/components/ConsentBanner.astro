@@ -138,14 +138,32 @@ import { HAS_TAGS as hasTags } from '../lib/analytics';
           }
         });
 
-        if (!read()) show();
+        // Show only after fonts settle, so the banner renders in its final
+        // font and never reflows (which would cause a layout shift). A timeout
+        // guards against fonts.ready never resolving.
+        if (!read()) {
+          var shown = false;
+          var reveal = function () {
+            if (shown) return;
+            shown = true;
+            show();
+          };
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(reveal);
+            setTimeout(reveal, 1500);
+          } else {
+            reveal();
+          }
+        }
       })();
     </script>
   )
 }
 
 <style>
-  /* Our display rules would otherwise override the UA's [hidden] → display:none */
+  /* Our display rules would otherwise override the UA's [hidden] → display:none.
+     The banner stays display:none until JS shows it (after fonts settle), so it
+     is never laid out during the font swap and contributes no layout shift. */
   #consent-banner[hidden],
   .consent-prefs[hidden] {
     display: none;
@@ -158,6 +176,13 @@ import { HAS_TAGS as hasTags } from '../lib/analytics';
     bottom: 16px;
     display: flex;
     justify-content: flex-start;
+    animation: consent-in 0.35s var(--ease) both;
+  }
+  @keyframes consent-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
   }
   .consent-card {
     background: var(--dark);
@@ -199,7 +224,7 @@ import { HAS_TAGS as hasTags } from '../lib/analytics';
   }
   .pref input {
     margin-top: 3px;
-    accent-color: var(--accent);
+    accent-color: var(--on-ink);
   }
   .pref strong {
     color: var(--bg);
@@ -220,8 +245,8 @@ import { HAS_TAGS as hasTags } from '../lib/analytics';
     cursor: pointer;
   }
   .consent-btn.accept {
-    background: var(--accent);
-    color: var(--text);
+    background: var(--on-ink);
+    color: var(--ink);
   }
   .consent-btn.reject,
   .consent-btn.save {
@@ -246,11 +271,12 @@ import { HAS_TAGS as hasTags } from '../lib/analytics';
   .consent-link:hover {
     color: var(--bg);
   }
-  @media (max-width: 759.98px) {
+  @media (max-width: 859.98px) {
     #consent-banner {
       left: 10px;
       right: 10px;
-      bottom: calc(80px + env(safe-area-inset-bottom));
+      /* sit above the sticky mobile bar, never over it */
+      bottom: calc(84px + env(safe-area-inset-bottom));
     }
     .consent-card {
       max-width: none;

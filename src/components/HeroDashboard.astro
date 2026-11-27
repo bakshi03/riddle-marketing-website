@@ -1,0 +1,345 @@
+---
+// Animated example of a client results dashboard: calls, bookings, orders and
+// spend tick up, and a new-call notification slides in every few seconds.
+// Everything is CSS/JS (no image), numbers are illustrative and clearly
+// labelled "Примерно табло". Motion pauses off-screen and under reduced-motion.
+const metrics = [
+  { key: 'calls', label: 'Обаждания', start: 18, suffix: '' },
+  { key: 'bookings', label: 'Записани часове', start: 31, suffix: '' },
+  { key: 'orders', label: 'Поръчки', start: 9, suffix: '' },
+  { key: 'spend', label: 'Похарчено', start: 240, suffix: ' лв' },
+];
+const bars = [38, 52, 44, 61, 72, 58, 83];
+---
+
+<div class="hero-visual" aria-hidden="true">
+  <div class="phone" data-hero-dash>
+    <span class="phone-notch"></span>
+    <div class="screen">
+      <div class="scr-top">
+        <span class="live"><span class="dot"></span>На живо</span>
+        <span class="scr-label">Примерно табло</span>
+      </div>
+
+      <div class="metrics">
+        {
+          metrics.map((m) => (
+            <div class="metric">
+              <span class="m-label">{m.label}</span>
+              <span class="m-value" data-count data-start={m.start} data-suffix={m.suffix}>
+                {m.start}
+                {m.suffix}
+              </span>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="spark">
+        <div class="spark-head">
+          <span>Клиенти тази седмица</span>
+          <span class="spark-up">▲</span>
+        </div>
+        <div class="spark-bars">
+          {bars.map((h) => <span style={`--h:${h}%`} />)}
+        </div>
+      </div>
+
+      <div class="noti" data-noti>
+        <span class="noti-ico">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M6.5 3.5 9 4l1 4-2 1.5a12 12 0 0 0 6.5 6.5L16 14l4 1 .5 2.5a2 2 0 0 1-2 2.5A16 16 0 0 1 4 7a2 2 0 0 1 2.5-2z" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="noti-text">
+          <strong>Ново обаждане</strong>
+          <span>от Google реклама</span>
+        </span>
+        <span class="noti-time">сега</span>
+      </div>
+    </div>
+  </div>
+  <p class="visual-cap">Примерно табло. Числата са примерни.</p>
+</div>
+
+<style>
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .phone {
+    position: relative;
+    width: min(284px, 74vw);
+    aspect-ratio: 10 / 19.5;
+    background: #0e1512;
+    border-radius: 40px;
+    padding: 12px;
+    box-shadow: var(--shadow), inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+  }
+  .phone-notch {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42%;
+    height: 22px;
+    background: #0e1512;
+    border-radius: 0 0 14px 14px;
+    z-index: 3;
+  }
+  .screen {
+    position: relative;
+    height: 100%;
+    border-radius: 29px;
+    background: linear-gradient(180deg, #141c18, #10181f 60%, #0f1613);
+    color: var(--on-ink);
+    padding: 18px 15px 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .scr-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #cfe9d6;
+  }
+  .live .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #46d17f;
+    box-shadow: 0 0 0 0 rgba(70, 209, 127, 0.6);
+    animation: pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(70, 209, 127, 0.5); }
+    70%, 100% { box-shadow: 0 0 0 7px rgba(70, 209, 127, 0); }
+  }
+  .scr-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(244, 241, 234, 0.55);
+    background: rgba(244, 241, 234, 0.08);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .metric {
+    background: rgba(244, 241, 234, 0.06);
+    border: 1px solid rgba(244, 241, 234, 0.08);
+    border-radius: 12px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .m-label {
+    font-size: 11px;
+    color: rgba(244, 241, 234, 0.6);
+    line-height: 1.2;
+  }
+  .m-value {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .spark {
+    background: rgba(244, 241, 234, 0.06);
+    border: 1px solid rgba(244, 241, 234, 0.08);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .spark-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: rgba(244, 241, 234, 0.6);
+  }
+  .spark-up {
+    color: #46d17f;
+    font-size: 10px;
+  }
+  .spark-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 54px;
+  }
+  .spark-bars span {
+    flex: 1;
+    height: var(--h);
+    background: linear-gradient(180deg, rgba(207, 233, 214, 0.9), rgba(70, 209, 127, 0.5));
+    border-radius: 3px 3px 0 0;
+    transform-origin: bottom;
+    animation: grow-bar 0.8s var(--ease-out) backwards;
+  }
+  .spark-bars span:nth-child(1) { animation-delay: 0.1s; }
+  .spark-bars span:nth-child(2) { animation-delay: 0.16s; }
+  .spark-bars span:nth-child(3) { animation-delay: 0.22s; }
+  .spark-bars span:nth-child(4) { animation-delay: 0.28s; }
+  .spark-bars span:nth-child(5) { animation-delay: 0.34s; }
+  .spark-bars span:nth-child(6) { animation-delay: 0.4s; }
+  .spark-bars span:nth-child(7) { animation-delay: 0.46s; }
+  @keyframes grow-bar {
+    from { transform: scaleY(0); opacity: 0; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+  .noti {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: rgba(18, 26, 22, 0.86);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(70, 209, 127, 0.3);
+    border-radius: 13px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transform: translateY(140%);
+    opacity: 0;
+  }
+  .noti.show {
+    animation: noti-cycle 5s var(--ease) both;
+  }
+  @keyframes noti-cycle {
+    0% { transform: translateY(140%); opacity: 0; }
+    10%, 82% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(140%); opacity: 0; }
+  }
+  .noti-ico {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: rgba(70, 209, 127, 0.18);
+    color: #7ee6a6;
+  }
+  .noti-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    margin-right: auto;
+  }
+  .noti-text strong {
+    font-size: 13px;
+  }
+  .noti-text span {
+    font-size: 11px;
+    color: rgba(244, 241, 234, 0.6);
+  }
+  .noti-time {
+    font-size: 10px;
+    color: rgba(244, 241, 234, 0.5);
+  }
+  .visual-cap {
+    font-size: var(--t-xs);
+    color: var(--ink-70);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .live .dot { animation: none; }
+    .spark-bars span { animation: none; }
+  }
+</style>
+
+<script>
+  (function () {
+    const root = document.querySelector<HTMLElement>('[data-hero-dash]');
+    if (!root) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const counters = Array.from(root.querySelectorAll<HTMLElement>('[data-count]'));
+    const noti = root.querySelector<HTMLElement>('[data-noti]');
+
+    // seed state from markup
+    const state = counters.map((el) => ({
+      el,
+      value: parseInt(el.dataset.start || '0', 10),
+      suffix: el.dataset.suffix || '',
+    }));
+    const render = (s: (typeof state)[number]) => {
+      s.el.textContent = s.value.toLocaleString('bg-BG') + s.suffix;
+    };
+
+    if (reduce) {
+      // Static final-ish values, no loops.
+      state.forEach((s) => {
+        s.value += 6;
+        render(s);
+      });
+      return;
+    }
+
+    let running = false;
+    let tickTimer = 0;
+    let notiTimer = 0;
+
+    const bump = () => {
+      // Randomly nudge one or two metrics upward to feel live.
+      const n = 1 + Math.floor(Math.random() * 2);
+      for (let i = 0; i < n; i++) {
+        const s = state[Math.floor(Math.random() * state.length)];
+        s.value += s.suffix ? 10 + Math.floor(Math.random() * 25) : 1;
+        render(s);
+      }
+    };
+    const fireNoti = () => {
+      if (!noti) return;
+      noti.classList.remove('show');
+      // reflow to restart the animation
+      void noti.offsetWidth;
+      noti.classList.add('show');
+      // a new call usually means a call metric bump
+      state[0].value += 1;
+      render(state[0]);
+    };
+
+    const start = () => {
+      if (running) return;
+      running = true;
+      tickTimer = window.setInterval(bump, 2600);
+      notiTimer = window.setInterval(fireNoti, 6000);
+      window.setTimeout(fireNoti, 1800);
+    };
+    const stop = () => {
+      running = false;
+      clearInterval(tickTimer);
+      clearInterval(notiTimer);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((en) => (en.isIntersecting ? start() : stop())),
+        { threshold: 0.2 }
+      );
+      io.observe(root);
+    } else {
+      start();
+    }
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  })();
+</script>

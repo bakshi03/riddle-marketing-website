@@ -1,0 +1,54 @@
+---
+import { BOOKING_URL, CAL_LINK } from '../lib/site';
+
+interface Props {
+  /** Button label. Full form everywhere except the mobile bar. */
+  label?: string;
+  /** Microcopy under the button. Pass null to omit. */
+  micro?: string | null;
+  /** Where this CTA lives, for the cta_click dataLayer event. */
+  location: string;
+  /** Full-width button (mobile / stacked contexts). */
+  block?: boolean;
+  /** Magnetic hover on desktop. */
+  magnetic?: boolean;
+  class?: string;
+}
+
+const {
+  label = 'Запазете безплатен разговор',
+  micro = '30 минути. Разглеждаме заедно сайта и профила ви в Google.',
+  location,
+  block = false,
+  magnetic = true,
+  class: className,
+} = Astro.props;
+---
+
+<span class:list={['cta-wrap', className, { block }]} data-cta-location={location}>
+  <a
+    class:list={['btn-cta', { block }]}
+    href={BOOKING_URL}
+    data-cal-link={CAL_LINK}
+    data-magnetic={magnetic ? '' : undefined}
+  >
+    <span class="btn-label">{label}</span>
+  </a>
+  {micro && <p class="cta-micro">{micro}</p>}
+</span>
+
+<style>
+  .cta-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .cta-wrap.block {
+    display: flex;
+    width: 100%;
+  }
+  .cta-wrap.block .cta-micro {
+    text-align: left;
+  }
+</style>

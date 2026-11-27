@@ -1,46 +1,324 @@
+/* =========================================================================
+   Riddle — design system
+   One neutral background, one dark ink, one accent (CTA only), one soft tint.
+   Spacing on an 8px scale. Fluid type with clamp(). Sofia Sans + Sofia Sans
+   Condensed (display), both with full Cyrillic.
+   ========================================================================= */
+
 :root {
-  --bg: #f3f0e9;
-  --text: #1a1a17;
-  --bg-alt: #e9e4d9;
-  --dark: #1e2b24;
-  --accent: #f4c430;
-  --muted-on-dark: #d8d4c9;
-  --font-display: 'Sofia Sans Condensed', sans-serif;
-  --font-body: 'Sofia Sans', sans-serif;
+  /* --- color ------------------------------------------------------------ */
+  --bg: #fbfaf7;              /* the single neutral background            */
+  --tint: #f0ece2;           /* the one soft tint (alternating sections)  */
+  --ink: #16150f;            /* the one dark ink: text + dark sections    */
+  --ink-70: #45443c;         /* muted ink on light — passes AA on --bg    */
+  --ink-55: #5a584e;         /* softest ink still AA for body on --bg     */
+  --on-ink: #f4f1ea;         /* text on the dark ink                      */
+  --on-ink-mut: #b9b5a8;     /* muted text on the dark ink (AA)           */
+  --line: rgba(22, 21, 15, 0.14);   /* hairline on light                  */
+  --line-strong: rgba(22, 21, 15, 0.28);
+  --line-on-ink: rgba(244, 241, 234, 0.2);
+
+  /* The accent is reserved for the primary call to action. Nothing else
+     on the page may use it, so the booking button is the loudest element. */
+  --accent: #f5c21f;
+  --accent-press: #e7b212;
+  --accent-ink: #1a1710;     /* text on the accent (AA, ~11:1)            */
+
+  /* --- spacing (8px scale) ---------------------------------------------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 16px;
+  --s-4: 24px;
+  --s-5: 32px;
+  --s-6: 48px;
+  --s-7: 64px;
+  --s-8: 96px;
+  --s-9: 128px;
+
+  /* page gutter + content width, shared by every section */
+  --pad: clamp(20px, 5vw, 64px);
+  --maxw: 1200px;
+  --maxw-wide: 1320px;
+  --section-y: clamp(64px, 9vw, 136px);
+
+  /* --- radius + shadow -------------------------------------------------- */
+  --r-sm: 10px;
+  --r: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(22, 21, 15, 0.06), 0 2px 8px rgba(22, 21, 15, 0.05);
+  --shadow: 0 6px 16px rgba(22, 21, 15, 0.08), 0 14px 40px rgba(22, 21, 15, 0.1);
+  --shadow-cta: 0 6px 20px rgba(201, 150, 0, 0.28);
+
+  /* --- type ------------------------------------------------------------- */
+  /* Sofia Sans for body/UI, Sofia Sans Condensed for display headlines. */
+  --font: 'Sofia Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-head: 'Sofia Sans Condensed', 'Sofia Sans', system-ui, sans-serif;
+
+  /* fluid type scale (min at 360px, max at ~1300px) */
+  --t-xs: clamp(13px, 0.5vw + 11.5px, 14px);
+  --t-sm: clamp(15px, 0.4vw + 13.5px, 16px);
+  --t-base: clamp(17px, 0.5vw + 15.3px, 19px);   /* body 17–19px */
+  --t-lg: clamp(19px, 1vw + 15.5px, 23px);
+  --t-xl: clamp(22px, 1.6vw + 16px, 30px);
+  --t-2xl: clamp(28px, 3vw + 16px, 44px);
+  --t-3xl: clamp(36px, 5vw + 14px, 64px);
+  --t-4xl: clamp(44px, 7.5vw + 10px, 104px);
+  --t-5xl: clamp(52px, 10vw + 6px, 148px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --- backward-compatible aliases -------------------------------------- */
+  /* Older pages/components still reference these names. They map onto the new
+     system so the whole site shares one palette and one font. New work should
+     use the names above. */
+  --text: var(--ink);
+  --dark: var(--ink);
+  --bg-alt: var(--tint);
+  --muted-on-dark: var(--on-ink-mut);
+  --font-display: var(--font-head);
+  --font-body: var(--font);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   background: var(--bg);
+  /* clip (not hidden) so a stray wide child can never create a horizontal
+     scrollbar, while position: sticky on the header keeps working. */
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--t-base);
+  line-height: 1.6;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-head);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
 }
 
 a {
-  color: var(--text);
-}
-
-a:hover {
-  color: var(--dark);
+  color: inherit;
 }
 
 img,
 video,
-picture {
+picture,
+svg {
   display: block;
 }
 
 picture img {
   width: 100%;
   height: auto;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ---- layout helpers ----------------------------------------------------- */
+.container {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.container-wide {
+  max-width: var(--maxw-wide);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* Dark surface: dark ink background, light text. Focus ring flips light. */
+.on-ink {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.on-ink :focus-visible {
+  outline-color: var(--on-ink);
+}
+
+.eyebrow {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-70);
+  margin: 0;
+}
+.on-ink .eyebrow {
+  color: var(--on-ink-mut);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- the one button system --------------------------------------------- */
+/* .btn-cta is the ONLY place the accent appears. */
+.btn-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: var(--t-base);
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-cta);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease),
+    background-color 0.18s var(--ease);
+}
+.btn-cta:hover {
+  color: var(--accent-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(201, 150, 0, 0.36);
+}
+.btn-cta:active {
+  transform: scale(0.98);
+}
+/* periodic light sweep */
+.btn-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.55) 48%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  transform: translateX(-120%);
+  animation: cta-sweep 6s var(--ease) 2.5s infinite;
+}
+@keyframes cta-sweep {
+  0% { transform: translateX(-120%); }
+  18%, 100% { transform: translateX(120%); }
+}
+.btn-cta.block {
+  width: 100%;
+}
+
+/* quiet secondary / text links */
+.link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--t-base);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.link-quiet:hover {
+  text-decoration: underline;
+}
+.on-ink .link-quiet {
+  color: var(--on-ink);
+}
+
+.cta-micro {
+  margin: 0;
+  font-size: var(--t-sm);
+  color: var(--ink-70);
+  max-width: 34ch;
+}
+.on-ink .cta-micro {
+  color: var(--on-ink-mut);
+}
+
+/* ---- scroll-reveal ------------------------------------------------------ */
+/* Hidden initial state applies only when JS is on AND motion is allowed, so
+   JS-off and reduced-motion visitors always see fully rendered content. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  html.js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- cross-document view transitions ----------------------------------- */
+@view-transition {
+  navigation: auto;
+}
+
+/* ---- reduced motion ----------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn-cta::after {
+    display: none;
+  }
+  /* Skip the page-morph animation; navigation is instant. */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

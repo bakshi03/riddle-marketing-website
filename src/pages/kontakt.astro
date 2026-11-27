@@ -5,7 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Faq from '../components/Faq.astro';
 import viberLogo from '../assets/img/logo-viber.png';
-import { PHONE_DISPLAY, PHONE_HREF, VIBER_URL, BOOKING_URL, EMAIL, FORM_ENDPOINT } from '../lib/site';
+import { PHONE_DISPLAY, PHONE_HREF, VIBER_URL, BOOKING_URL, CAL_LINK, EMAIL, FORM_ENDPOINT } from '../lib/site';
 import { faq } from '../data/faq';
 ---
 
@@ -21,7 +21,7 @@ import { faq } from '../data/faq';
       <div class="contact-col">
         <a href={PHONE_HREF} class="big-phone">{PHONE_DISPLAY}</a>
         <div class="cta-row">
-          <a href={BOOKING_URL} class="cta">Запазете 30-минутен разговор</a>
+          <a href={BOOKING_URL} class="cta" data-cal-link={CAL_LINK}>Запазете безплатен разговор</a>
           <a href={VIBER_URL} class="viber">
             <Image src={viberLogo} alt="" width={52} height={52} class="viber-icon" />
             <span>Пишете във Viber</span>
@@ -77,7 +77,7 @@ import { faq } from '../data/faq';
 
   <Faq items={faq} />
 
-  <Footer />
+  <Footer cta={false} />
 
   <script>
     // Lead form: POST to the endpoint from data-endpoint, then confirm and
@@ -143,7 +143,9 @@ import { faq } from '../data/faq';
   .big-phone {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(64px, 8.5vw, 136px);
+    /* Sized in vw so the number fits a 360px screen even in the fallback font
+       (before the condensed face loads), never clipping. */
+    font-size: clamp(42px, 11vw, 128px);
     line-height: 0.9;
     text-decoration: none;
     letter-spacing: -0.01em;

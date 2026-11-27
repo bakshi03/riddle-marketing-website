@@ -143,6 +143,7 @@ const breadcrumbLd = {
             sizes="(max-width: 759px) 100vw, 44vw"
             loading="eager"
             class="hero-img"
+            style={`view-transition-name:vt-case-${entry.id}`}
           />
         ) : (
           <div class="photo-empty">
@@ -669,10 +670,10 @@ const breadcrumbLd = {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    border: 2px solid var(--accent);
+    border: 2px solid var(--on-ink);
   }
   .dots i.on {
-    background: var(--accent);
+    background: var(--on-ink);
   }
   .split {
     display: grid;
@@ -720,7 +721,7 @@ const breadcrumbLd = {
     background: var(--muted-on-dark);
   }
   .index-bar.accent .bar-fill {
-    background: var(--accent);
+    background: var(--on-ink);
   }
   .bar-value {
     text-align: right;
@@ -744,7 +745,7 @@ const breadcrumbLd = {
     font-weight: 800;
     font-size: clamp(56px, 6.5vw, 104px);
     line-height: 0.9;
-    color: var(--accent);
+    color: var(--on-ink);
     white-space: nowrap;
   }
   .result-label {
@@ -934,7 +935,7 @@ const breadcrumbLd = {
   }
   .chart-col.marked,
   .chart-month.marked {
-    border-left: 2px dashed var(--accent);
+    border-left: 2px dashed var(--on-ink-mut);
   }
   .chart-value {
     margin: 0 0 8px;
@@ -949,7 +950,7 @@ const breadcrumbLd = {
     border-radius: 4px 4px 0 0;
   }
   .chart-bar.after {
-    background: var(--accent);
+    background: var(--on-ink);
   }
   .chart-month {
     flex: 1 1 0;
@@ -965,7 +966,7 @@ const breadcrumbLd = {
     font-size: clamp(10px, 1.1vw, 13px);
   }
   .chart-month .chart-mark {
-    color: var(--accent);
+    color: var(--on-ink);
     font-weight: 700;
   }
   .visually-hidden {

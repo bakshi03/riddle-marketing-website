@@ -1,0 +1,320 @@
+---
+// "How we work" as one animated visual.
+//   Desktop: an SVG ring that draws on scroll, with the five steps placed
+//   around it and highlighted in sequence.
+//   Mobile: a vertical line that draws downward through the stacked steps.
+// Drawing is scroll-driven (animation-timeline: view()) where supported, with
+// an IntersectionObserver fallback. Hidden states are gated behind html.js so
+// no-JS visitors always see the full, static diagram.
+const steps = [
+  { t: 'Намират ви', l: 'В Google, в Maps и в рекламите.' },
+  { t: 'Доверяват ви се', l: 'Истински снимки, отзиви и бърз сайт.' },
+  { t: 'Свързват се с вас', l: 'Обаждане, Viber или записан час.' },
+  { t: 'Измерваме', l: 'Виждате откъде идва всеки клиент.' },
+  { t: 'Подобряваме', l: 'Местим бюджета към това, което носи клиенти.' },
+];
+// Node coordinates on a 200x200 ring (r=58), from the top, clockwise.
+const nodes = steps.map((_, i) => {
+  const a = (i / steps.length) * Math.PI * 2;
+  return { x: 100 + 58 * Math.sin(a), y: 100 - 58 * Math.cos(a) };
+});
+---
+
+<section class="how">
+  <div class="how-inner container">
+    <div class="how-head">
+      <p class="eyebrow" data-reveal>Как работим</p>
+      <h2 data-reveal>Затваряме кръга.</h2>
+      <p class="how-sub" data-reveal>Всичко работи заедно, за да идват клиенти и поръчки, пак и пак.</p>
+    </div>
+
+    <!-- Desktop: ring -->
+    <div class="ring-wrap" data-how aria-hidden="true">
+      <svg class="ring" viewBox="0 0 200 200" role="presentation">
+        <circle class="ring-bg" cx="100" cy="100" r="58" />
+        <circle class="ring-fg" cx="100" cy="100" r="58" pathLength="100" />
+        {nodes.map((n) => <circle class="ring-node" cx={n.x} cy={n.y} r="4.5" />)}
+      </svg>
+      <div class="ring-center">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M20 12a8 8 0 1 1-2.3-5.6" stroke-linecap="round" />
+          <path d="M20 4v4h-4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Кръгът се върти.</span>
+      </div>
+      {
+        steps.map((s, i) => (
+          <div class:list={['ring-step', `rs-${i}`]} style={`--i:${i}`}>
+            <span class="rs-title">{s.t}</span>
+            <span class="rs-line">{s.l}</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Mobile: vertical timeline -->
+    <ol class="timeline" data-how-mobile>
+      <span class="tl-track" aria-hidden="true"></span>
+      {
+        steps.map((s) => (
+          <li class="tl-step" data-reveal>
+            <span class="tl-node" aria-hidden="true" />
+            <span class="tl-title">{s.t}</span>
+            <span class="tl-line">{s.l}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .how {
+    background: var(--tint);
+  }
+  .how-inner {
+    padding-block: var(--section-y);
+  }
+  .how-head {
+    max-width: 30ch;
+    margin-bottom: clamp(32px, 5vw, 64px);
+  }
+  .how-head h2 {
+    font-size: var(--t-3xl);
+    margin: 12px 0 0;
+  }
+  .how-sub {
+    margin: 18px 0 0;
+    font-size: var(--t-lg);
+    color: var(--ink-70);
+    line-height: 1.45;
+  }
+
+  /* ---------- desktop ring ---------- */
+  .ring-wrap {
+    display: none;
+  }
+  @media (min-width: 860px) {
+    .ring-wrap {
+      display: block;
+      position: relative;
+      width: min(560px, 60vw);
+      aspect-ratio: 1;
+      margin: 20px auto 0;
+    }
+    .timeline {
+      display: none;
+    }
+  }
+  .ring {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .ring-bg {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.4;
+  }
+  .ring-fg {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+    transform: rotate(-90deg);
+    transform-origin: 100px 100px;
+  }
+  .ring-node {
+    fill: var(--tint);
+    stroke: var(--ink);
+    stroke-width: 1.6;
+    transition: fill 0.4s var(--ease);
+  }
+
+  .ring-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 42%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    color: var(--ink-70);
+  }
+  .ring-center span {
+    font-size: var(--t-sm);
+    font-weight: 600;
+  }
+
+  .ring-step {
+    position: absolute;
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    transition-delay: calc(var(--i) * 0.12s);
+  }
+  .rs-title {
+    font-weight: 700;
+    font-size: var(--t-base);
+    letter-spacing: -0.01em;
+  }
+  .rs-line {
+    font-size: var(--t-sm);
+    color: var(--ink-70);
+    line-height: 1.35;
+  }
+  /* placement around the ring (node %: computed from r=58 in a 200 box) */
+  .rs-0 { left: 50%; top: -8%; transform: translateX(-50%); text-align: center; align-items: center; }
+  .rs-1 { left: 80%; top: 30%; text-align: left; }
+  .rs-2 { left: 69%; top: 75%; text-align: left; }
+  .rs-3 { right: 69%; top: 75%; text-align: right; align-items: flex-end; }
+  .rs-4 { right: 80%; top: 30%; text-align: right; align-items: flex-end; }
+
+  /* drawn state (JS adds .is-drawn; no-JS stays fully visible) */
+  html.js .ring-wrap .ring-fg {
+    stroke-dashoffset: 100;
+  }
+  html.js .ring-wrap.is-drawn .ring-fg {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.7s var(--ease);
+  }
+  /* Steps fade in (opacity only, so each step keeps its placement transform). */
+  html.js .ring-wrap .ring-step {
+    opacity: 0;
+  }
+  html.js .ring-wrap.is-drawn .ring-step {
+    opacity: 1;
+  }
+  html.js .ring-wrap.is-drawn .ring-node {
+    fill: var(--ink);
+  }
+
+  /* progressive: tie the draw to scroll where supported */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 860px) and (prefers-reduced-motion: no-preference) {
+      html.js .ring-wrap .ring-fg {
+        animation: ring-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+      @keyframes ring-draw {
+        from { stroke-dashoffset: 100; }
+        to { stroke-dashoffset: 0; }
+      }
+    }
+  }
+
+  /* ---------- mobile timeline ---------- */
+  .timeline {
+    position: relative;
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0 0 0 36px;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 7vw, 40px);
+  }
+  /* Desktop shows the ring, mobile shows the timeline. This override comes
+     after the timeline rules so it reliably wins at >=860px. */
+  @media (min-width: 860px) {
+    .timeline {
+      display: none;
+    }
+  }
+  .tl-track {
+    position: absolute;
+    left: 7px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .tl-track::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  html.js .tl-track::after {
+    transform: scaleY(0);
+    transition: transform 1.4s var(--ease);
+  }
+  html.js [data-how-mobile].is-drawn .tl-track::after {
+    transform: scaleY(1);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      html.js .tl-track::after {
+        animation: tl-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 60%;
+        transition: none;
+      }
+      @keyframes tl-draw {
+        from { transform: scaleY(0); }
+        to { transform: scaleY(1); }
+      }
+    }
+  }
+  .tl-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .tl-node {
+    position: absolute;
+    left: -36px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--tint);
+    border: 2px solid var(--ink);
+  }
+  .tl-title {
+    font-weight: 700;
+    font-size: var(--t-lg);
+    letter-spacing: -0.01em;
+  }
+  .tl-line {
+    font-size: var(--t-base);
+    color: var(--ink-70);
+    line-height: 1.4;
+    max-width: 40ch;
+  }
+</style>
+
+<script>
+  // IntersectionObserver fallback for the draw (used where view() timelines
+  // aren't supported). Adds .is-drawn once the diagram scrolls in.
+  (function () {
+    var targets = document.querySelectorAll('[data-how], [data-how-mobile]');
+    if (!('IntersectionObserver' in window) || !targets.length) {
+      targets.forEach(function (t) { t.classList.add('is-drawn'); });
+      return;
+    }
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-drawn');
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -15% 0px', threshold: 0.25 }
+    );
+    targets.forEach(function (t) { io.observe(t); });
+  })();
+</script>

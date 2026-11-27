@@ -1,0 +1,137 @@
+---
+// cal.com embed, loaded lazily so third-party JS never sits on the critical
+// path. Behaviour:
+//   - Every CTA is a plain <a href={BOOKING_URL}> so it works with JS off.
+//   - With JS, a CTA marked data-cal-link opens the booking in a modal.
+//   - A container marked data-cal-inline renders the inline embed when it
+//     scrolls near (used in the final CTA section).
+//   - A completed booking pushes `booking_confirmed` to the dataLayer.
+// The embed script is fetched only on the first real intent (pointer / touch /
+// focus on a CTA, or the inline container nearing the viewport), so a cold
+// page load — including a Lighthouse run — never pays for it.
+import { CAL_LINK } from '../lib/site';
+---
+
+<script is:inline define:vars={{ calLink: CAL_LINK }}>
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    var loaded = false;
+
+    // The standard cal.com embed bootstrap: defines a queue so Cal(...) calls
+    // made before the script finishes are replayed once it loads.
+    function installStub() {
+      (function (C, A, L) {
+        var p = function (a, ar) { a.q.push(ar); };
+        var d = C.document;
+        C.Cal = C.Cal || function () {
+          var cal = C.Cal;
+          var ar = arguments;
+          if (!cal.loaded) {
+            cal.ns = {};
+            cal.q = cal.q || [];
+            d.head.appendChild(d.createElement('script')).src = A;
+            cal.loaded = true;
+          }
+          if (ar[0] === L) {
+            var api = function () { p(api, arguments); };
+            var namespace = ar[1];
+            api.q = api.q || [];
+            if (typeof namespace === 'string') {
+              cal.ns[namespace] = cal.ns[namespace] || api;
+              p(cal.ns[namespace], ar);
+              p(cal, ['initNamespace', namespace]);
+            } else { p(cal, ar); }
+            return;
+          }
+          p(cal, ar);
+        };
+      })(window, 'https://app.cal.com/embed/embed.js', 'init');
+    }
+
+    function loadCal() {
+      if (loaded) return;
+      loaded = true;
+      installStub();
+      var Cal = window.Cal;
+      Cal('init', { origin: 'https://cal.com' });
+      Cal('ui', { hideEventTypeDetails: false, layout: 'month_view', theme: 'light' });
+      // Push booking_confirmed when a booking completes. Listen for the current
+      // action name and the legacy one, so it keeps firing across embed versions.
+      ['bookingSuccessfulV2', 'bookingSuccessful'].forEach(function (action) {
+        Cal('on', {
+          action: action,
+          callback: function () {
+            window.dataLayer.push({ event: 'booking_confirmed', booking_source: 'cal_embed' });
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'booking_confirmed', { page_path: location.pathname });
+            }
+          },
+        });
+      });
+      // Bind every booking CTA to open the modal. href stays the no-JS fallback.
+      document.querySelectorAll('a[data-cal-link]').forEach(bindModal);
+      initInline();
+    }
+
+    function bindModal(a) {
+      if (a.dataset.calBound) return;
+      a.dataset.calBound = '1';
+      a.addEventListener('click', function (e) {
+        // Let modified clicks (new tab) and non-primary buttons behave normally.
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        window.Cal('modal', {
+          calLink: a.getAttribute('data-cal-link') || calLink,
+          config: { layout: 'month_view', theme: 'light' },
+        });
+      });
+    }
+
+    function initInline() {
+      document.querySelectorAll('[data-cal-inline]').forEach(function (el) {
+        if (el.dataset.calMounted) return;
+        el.dataset.calMounted = '1';
+        var mount = el.querySelector('.cal-inline-mount') || el;
+        var fallback = el.querySelector('.cal-inline-fallback');
+        if (fallback) fallback.hidden = true;
+        window.Cal('inline', {
+          elementOrSelector: mount,
+          calLink: el.getAttribute('data-cal-link') || calLink,
+          layout: 'month_view',
+          config: { layout: 'month_view', theme: 'light' },
+        });
+      });
+    }
+
+    // --- triggers: load on first genuine intent, never on a cold load -------
+    var opts = { passive: true, once: false };
+    function onIntent(e) {
+      var t = e.target && e.target.closest ? e.target.closest('a[data-cal-link]') : null;
+      if (t) loadCal();
+    }
+    ['pointerenter', 'touchstart', 'focusin'].forEach(function (type) {
+      document.addEventListener(type, onIntent, opts);
+    });
+    // Safety net: a click on a CTA before the script is warm still loads it
+    // (the modal opens a beat later; the href is the fallback meanwhile).
+    document.addEventListener(
+      'click',
+      function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('a[data-cal-link]') : null;
+        if (t && !loaded) { loadCal(); }
+      },
+      true
+    );
+
+    // Inline embed: mount when the final CTA nears the viewport.
+    var inline = document.querySelector('[data-cal-inline]');
+    if (inline && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { io.disconnect(); loadCal(); }
+        });
+      }, { rootMargin: '400px 0px' });
+      io.observe(inline);
+    }
+  })();
+</script>

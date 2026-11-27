@@ -15,6 +15,7 @@ import logoMeta from '../../assets/img/logo-meta.svg';
 import logoInstagram from '../../assets/img/logo-instagram.svg';
 import logoGa4 from '../../assets/img/logo-ga4.svg';
 import logoGtm from '../../assets/img/logo-gtm.svg';
+import logoViber from '../../assets/img/logo-viber.png';
 import landing21cutz from '../../assets/img/landing-21cutz.png';
 import landingScaffrent from '../../assets/img/landing-scaffrent.png';
 import chart from '../../assets/img/chart.png';
@@ -32,6 +33,19 @@ const dashboardBlurred = Object.values(
     eager: true,
   })
 )[0]?.default;
+
+// The tools grid moved here from the home page.
+const tools = [
+  { icon: logoGoogleAds, label: 'Google Ads', cap: 'реклами при търсене в Google' },
+  { icon: logoGoogleMaps, label: 'Google Maps', cap: 'как ви намират наблизо' },
+  { icon: logoGa4, label: 'Google Analytics', cap: 'броим кой идва на сайта' },
+  { icon: logoGtm, label: 'Google Tag Manager', cap: 'свързва сайта с измерването' },
+  { icon: logoGoogleBusiness, label: 'Google Business Profile', cap: 'профилът ви в Google и Maps' },
+  { icon: logoWordpress, label: 'WordPress', cap: 'с него правим сайтове' },
+  { icon: logoShopify, label: 'Shopify', cap: 'за онлайн магазини' },
+  { icon: logoInstagram, label: 'Instagram', cap: 'реклами със снимки и видео' },
+  { icon: logoViber, label: 'Viber', cap: 'за директна връзка с нас' },
+];
 ---
 
 <Base
@@ -202,6 +216,31 @@ const dashboardBlurred = Object.values(
         <div class="case indent-2">
           <p class="situation">Клиентите ви търсят спешно в Google.</p>
           <p class="verdict">Facebook може да почака.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools">
+    <div class="tools-inner">
+      <h2>С тези инструменти работим всеки ден.</h2>
+      <div class="tools-grid">
+        {
+          tools.map((t) => (
+            <div class="tool">
+              <Image src={t.icon} alt="" width={72} height={72} loading="lazy" class="tool-icon" />
+              <span class="tool-text">
+                <span>{t.label}</span>
+                <span class="tool-cap">{t.cap}</span>
+              </span>
+            </div>
+          ))
+        }
+        <div class="tool">
+          <span class="tool-text">
+            <Image src={logoMeta} alt="Meta" width={280} height={56} loading="lazy" class="tool-meta" />
+            <span class="tool-cap">реклами във Facebook</span>
+          </span>
         </div>
       </div>
     </div>
@@ -551,5 +590,57 @@ const dashboardBlurred = Object.values(
     font-weight: 800;
     font-size: clamp(56px, 8vw, 128px);
     line-height: 0.9;
+  }
+  .tools {
+    border-top: 1px solid var(--line);
+  }
+  .tools-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(64px, 8vw, 120px) clamp(20px, 5vw, 72px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 72px;
+  }
+  .tools h2 {
+    flex: 0 1 360px;
+    font-size: clamp(36px, 4.4vw, 60px);
+    line-height: 0.95;
+  }
+  .tools-grid {
+    flex: 1 1 560px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    column-gap: 32px;
+  }
+  .tool {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+  .tool span {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .tool-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .tool .tool-cap {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink-70);
+  }
+  .tool :global(.tool-icon) {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+  .tool :global(.tool-meta) {
+    height: 26px;
+    width: auto;
   }
 </style>

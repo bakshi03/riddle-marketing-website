@@ -1,12 +1,22 @@
 ---
+// Sofia Sans for body, Sofia Sans Condensed for display. Both ship full
+// Cyrillic subsets with unicode-range, so Bulgarian text pulls only the
+// Cyrillic woff2.
 import '@fontsource/sofia-sans/400.css';
 import '@fontsource/sofia-sans/500.css';
 import '@fontsource/sofia-sans/600.css';
 import '@fontsource/sofia-sans/700.css';
 import '@fontsource/sofia-sans-condensed/800.css';
+// Preload the Cyrillic faces used above the fold so text paints in the right
+// font from the start (no FOUT reflow / CLS): condensed 800 (headlines) and
+// Sofia Sans 400/700 (body + buttons).
+import displayCyrillic from '@fontsource/sofia-sans-condensed/files/sofia-sans-condensed-cyrillic-800-normal.woff2';
+import bodyCyrillic400 from '@fontsource/sofia-sans/files/sofia-sans-cyrillic-400-normal.woff2';
+import bodyCyrillic700 from '@fontsource/sofia-sans/files/sofia-sans-cyrillic-700-normal.woff2';
 import '../styles/global.css';
 import ogImage from '../assets/og-image.jpg';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import Booking from '../components/Booking.astro';
 
 interface Props {
   title: string;
@@ -43,6 +53,16 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbfaf7" />
+    {/* Flag JS early so scroll-reveal hides content only when it can reveal it. */}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    {/* Preload the Cyrillic faces used above the fold so text renders in the
+        right font immediately (prevents FOUT reflow / CLS). */}
+    <link rel="preload" href={displayCyrillic} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={bodyCyrillic400} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={bodyCyrillic700} as="font" type="font/woff2" crossorigin="anonymous" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
@@ -103,35 +123,98 @@ const jsonLd = {
     }
     <slot />
     <ConsentBanner />
+    <Booking />
     <script is:inline>
-      // The site runs gtag.js only (no GTM container), so events must go
-      // through gtag('event', ...); GTM-style dataLayer pushes never reach
-      // GA4. Consent mode is handled by gtag itself: with storage denied it
-      // sends cookieless pings instead of dropping the event.
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof window.gtag !== 'function') return;
-        var href = a.getAttribute('href') || '';
-        var name = null;
-        if (href.indexOf('tel:') === 0) name = 'click_call';
-        else if (href.indexOf('viber:') === 0) name = 'click_viber';
-        else if (href.indexOf('cal.com') !== -1) name = 'click_booking';
-        else if (href.indexOf('mailto:') === 0) name = 'click_email';
-        if (!name) return;
-        var loc = 'page';
-        if (a.closest('header')) loc = 'header';
-        else if (a.closest('.mobile-bar')) loc = 'mobile_bar';
-        else if (a.closest('footer')) loc = 'footer';
-        else {
+      // Interaction tracking. Every CTA / contact click is pushed to the
+      // dataLayer with the names the GTM container listens for
+      // (cta_click, phone_click, viber_click, email_click) and ALSO sent via
+      // gtag so GA4 keeps receiving events directly. We do not touch the GTM
+      // container itself. The booking-confirmed event is pushed from the
+      // cal.com embed (see Booking.astro).
+      (function () {
+        window.dataLayer = window.dataLayer || [];
+        function locationOf(a) {
+          if (a.closest('header')) return 'header';
+          if (a.closest('.mobile-bar')) return 'mobile_bar';
+          if (a.closest('[data-cta-location]')) return a.closest('[data-cta-location]').getAttribute('data-cta-location');
+          if (a.closest('footer')) return 'footer';
           var s = a.closest('section');
-          if (s && s.className) loc = String(s.className).split(' ')[0];
+          if (s && s.className) return String(s.className).split(' ')[0];
+          return 'page';
         }
-        window.gtag('event', name, {
-          link_url: href,
-          page_path: location.pathname,
-          cta_location: loc,
+        document.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[href], button[data-cal-link]') : null;
+          if (!a) return;
+          var href = a.getAttribute('href') || '';
+          var loc = locationOf(a);
+          var dlEvent = null;
+          var gaName = null;
+          if (a.hasAttribute('data-cal-link') || href.indexOf('cal.com') !== -1) {
+            dlEvent = 'cta_click';
+            gaName = 'click_booking';
+          } else if (href.indexOf('tel:') === 0) {
+            dlEvent = 'phone_click';
+            gaName = 'click_call';
+          } else if (href.indexOf('viber') === 0 || href.indexOf('viber:') === 0) {
+            dlEvent = 'viber_click';
+            gaName = 'click_viber';
+          } else if (href.indexOf('mailto:') === 0) {
+            dlEvent = 'email_click';
+            gaName = 'click_email';
+          }
+          if (!dlEvent) return;
+          window.dataLayer.push({
+            event: dlEvent,
+            button_location: loc,
+            link_url: href || null,
+            page_path: location.pathname,
+          });
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', gaName, { link_url: href, page_path: location.pathname, cta_location: loc });
+          }
         });
-      });
+      })();
+    </script>
+    <script is:inline>
+      // Scroll-reveal: fade + rise once on first entry. Hidden state is gated
+      // behind html.js + prefers-reduced-motion in CSS, so no-JS and
+      // reduced-motion visitors see everything immediately.
+      (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var els = document.querySelectorAll('[data-reveal]');
+        if (reduce || !('IntersectionObserver' in window) || !els.length) {
+          els.forEach(function (el) { el.classList.add('is-visible'); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            io.unobserve(en.target);
+            en.target.classList.add('is-visible');
+          });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+    <script is:inline>
+      // Magnetic hover on the primary CTA (desktop fine-pointer only). Pure
+      // transform, reset on leave, disabled under reduced motion.
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        document.querySelectorAll('[data-magnetic]').forEach(function (el) {
+          var strength = 0.3;
+          el.addEventListener('pointermove', function (e) {
+            var r = el.getBoundingClientRect();
+            var x = (e.clientX - (r.left + r.width / 2)) * strength;
+            var y = (e.clientY - (r.top + r.height / 2)) * strength;
+            el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+          });
+          el.addEventListener('pointerleave', function () {
+            el.style.transform = '';
+          });
+        });
+      })();
     </script>
   </body>
 </html>

@@ -1,7 +1,6 @@
 ---
-import { Image } from 'astro:assets';
-import viberLogo from '../assets/img/logo-viber.png';
-import { PHONE_DISPLAY, PHONE_HREF, VIBER_URL, BOOKING_URL } from '../lib/site';
+import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
+import CtaButton from './CtaButton.astro';
 
 interface Props {
   current?: 'home' | 'services' | 'projects' | 'about' | 'contact';
@@ -15,274 +14,389 @@ const links = [
   { label: 'За нас', href: '/za-nas/', key: 'about' },
   { label: 'Контакт', href: '/kontakt/', key: 'contact' },
 ];
-
-import { SERVICE_PAGES_LIVE } from '../lib/flags';
-
-const serviceLinks = SERVICE_PAGES_LIVE
-  ? [
-      { label: 'Сайт и лендинг страници', href: '/uslugi/sait/' },
-      { label: 'Google бизнес профил', href: '/uslugi/google-biznes-profil/' },
-      { label: 'Реклами в Google', href: '/uslugi/reklami-google/' },
-      { label: 'Реклами във Facebook и Instagram', href: '/uslugi/reklami-facebook-instagram/' },
-      { label: 'Проследяване и измерване', href: '/uslugi/prosledyavane/' },
-    ]
-  : [];
 ---
 
-<header class="site-header">
+<header class="site-header" data-header>
   <div class="bar">
-    <a href="/" class="logo">Riddle<span class="logo-full">Marketing</span></a>
+    <a href="/" class="logo" aria-label="Riddle Marketing, начало">
+      Riddle<span class="logo-sub">Marketing</span>
+    </a>
+
     <nav class="desktop-nav" aria-label="Основна навигация">
       {
-        links.map((l) =>
-          l.key === 'services' && serviceLinks.length > 0 ? (
-            <div class="has-sub">
-              <a href={l.href} class:list={[{ current: l.key === current }]} aria-current={l.key === current ? 'page' : undefined}>
-                {l.label}
-              </a>
-              <div class="submenu">
-                {serviceLinks.map((s) => (
-                  <a href={s.href}>{s.label}</a>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <a href={l.href} class:list={[{ current: l.key === current }]} aria-current={l.key === current ? 'page' : undefined}>
-              {l.label}
-            </a>
-          )
-        )
+        links.map((l) => (
+          <a
+            href={l.href}
+            class:list={[{ current: l.key === current }]}
+            aria-current={l.key === current ? 'page' : undefined}
+          >
+            {l.label}
+          </a>
+        ))
       }
     </nav>
+
     <div class="actions">
       <a href={PHONE_HREF} class="phone">{PHONE_DISPLAY}</a>
-      <a href={VIBER_URL} class="messenger">
-        <Image src={viberLogo} alt="" width={44} height={44} class="messenger-icon" />
-        <span>Viber</span>
-      </a>
-      <a href={BOOKING_URL} class="cta">Запазете 30-минутен разговор</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Меню</button>
+      <div class="header-cta">
+        <CtaButton location="header" micro={null} magnetic={false} />
+      </div>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Отворете менюто"
+        data-menu-toggle
+      >
+        <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span></span>
+        <span class="menu-toggle-text">Меню</span>
+      </button>
     </div>
   </div>
-  <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Мобилна навигация">
-    <a href="/">Начало</a>
-    {
-      links.map((l) => (
-        <>
-          <a href={l.href}>{l.label}</a>
-          {l.key === 'services' && serviceLinks.length > 0 && (
-            <div class="mobile-sub">
-              {serviceLinks.map((s) => (
-                <a href={s.href}>{s.label}</a>
-              ))}
-            </div>
-          )}
-        </>
-      ))
-    }
-  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden data-menu>
+    <nav class="mobile-links" aria-label="Мобилна навигация">
+      <a href="/" class:list={[{ current: current === 'home' }]}>Начало</a>
+      {
+        links.map((l) => (
+          <a href={l.href} class:list={[{ current: l.key === current }]}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="mobile-foot">
+      <a href={PHONE_HREF} class="mobile-phone">{PHONE_DISPLAY}</a>
+      <CtaButton location="mobile_menu" block micro={null} magnetic={false} />
+    </div>
+  </div>
 </header>
 
 <style>
   .site-header {
     position: sticky;
     top: 0;
-    z-index: 50;
-    background: var(--bg);
-    border-bottom: 1px solid rgba(26, 26, 23, 0.14);
+    /* Above the sticky mobile bar (z 60) so the full-screen menu covers it. */
+    z-index: 70;
+    view-transition-name: site-header;
+    transition: transform 0.35s var(--ease);
   }
+  /* blurred translucent background once the page is scrolled */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: saturate(1.2) blur(14px);
+    -webkit-backdrop-filter: saturate(1.2) blur(14px);
+    border-bottom: 1px solid transparent;
+    opacity: 0;
+    transition: opacity 0.3s var(--ease), border-color 0.3s var(--ease);
+    pointer-events: none;
+  }
+  .site-header.is-scrolled::before {
+    opacity: 1;
+    border-bottom-color: var(--line);
+  }
+  .site-header.is-hidden {
+    transform: translateY(-100%);
+  }
+
   .bar {
-    max-width: 1440px;
+    position: relative;
+    /* Above the mobile menu panel so the logo + close button stay visible. */
+    z-index: 2;
+    max-width: var(--maxw-wide);
     margin: 0 auto;
-    /* Same horizontal padding as every section, so the logo and the page
-       content share one left edge at every width. */
-    padding: 0 clamp(20px, 5vw, 72px);
-    height: 76px;
+    padding: 0 var(--pad);
+    height: 72px;
     display: flex;
     align-items: center;
-    gap: 40px;
+    gap: clamp(16px, 3vw, 40px);
   }
   .logo {
-    display: flex;
+    display: inline-flex;
     align-items: baseline;
-    gap: 6px;
+    gap: 5px;
     text-decoration: none;
-    color: var(--text);
-    font-family: var(--font-display);
+    color: var(--ink);
+    font-family: var(--font-head);
     font-weight: 800;
-    font-size: 30px;
+    font-size: 27px;
     line-height: 1;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     white-space: nowrap;
   }
+  .logo-sub {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: var(--ink-70);
+  }
+
   .desktop-nav {
     display: flex;
-    gap: 28px;
-    font-size: 16px;
-    font-weight: 500;
+    gap: clamp(18px, 2.4vw, 34px);
+    margin-right: auto;
+    margin-left: clamp(12px, 2vw, 28px);
   }
   .desktop-nav a {
-    text-decoration: none;
-    color: var(--text);
-    padding: 6px 0;
-    border-bottom: 2px solid transparent;
-  }
-  .desktop-nav a.current {
-    border-bottom-color: var(--text);
-  }
-  .has-sub {
     position: relative;
-    display: flex;
-    align-items: center;
-    align-self: stretch;
-    height: 76px;
-  }
-  .submenu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: -20px;
-    min-width: 300px;
-    padding: 12px 0;
-    background: var(--bg);
-    border: 1px solid rgba(26, 26, 23, 0.14);
-    border-top: none;
-    z-index: 60;
-  }
-  .has-sub:hover .submenu,
-  .has-sub:focus-within .submenu {
-    display: flex;
-    flex-direction: column;
-  }
-  .submenu a {
-    padding: 10px 20px;
-    border-bottom: none;
+    text-decoration: none;
+    color: var(--ink);
     font-size: 16px;
+    font-weight: 500;
+    padding: 8px 0;
   }
-  .submenu a:hover {
-    background: var(--bg-alt);
+  .desktop-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 2px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease);
   }
-  .mobile-sub {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin: 4px 0 10px;
-    padding-left: 18px;
-    border-left: 2px solid rgba(26, 26, 23, 0.2);
+  .desktop-nav a:hover::after,
+  .desktop-nav a.current::after {
+    transform: scaleX(1);
   }
-  .mobile-sub a {
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 19px;
-    line-height: 1.6;
-  }
+
   .actions {
     margin-left: auto;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: clamp(12px, 2vw, 20px);
   }
   .phone {
     font-weight: 700;
-    font-size: 17px;
+    font-size: 16px;
     text-decoration: none;
-    color: var(--text);
+    color: var(--ink);
     white-space: nowrap;
-  }
-  .messenger {
-    display: flex;
+    min-height: 44px;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--text);
-    text-decoration: none;
   }
-  .messenger :global(.messenger-icon) {
-    width: 22px;
-    height: 22px;
-    display: block;
+  /* compact CTA in the header */
+  .header-cta :global(.btn-cta) {
+    min-height: 46px;
+    padding: 10px 20px;
+    font-size: 15px;
+    box-shadow: none;
   }
-  .cta {
-    background: var(--accent);
-    color: var(--text);
-    font-weight: 700;
-    font-size: 16px;
-    padding: 14px 20px;
-    border-radius: 4px;
-    text-decoration: none;
-    white-space: nowrap;
+  .header-cta :global(.btn-cta:hover) {
+    box-shadow: var(--shadow-cta);
   }
-  .cta:hover {
-    background: #e9b920;
-    color: var(--text);
-  }
+
   .menu-toggle {
     display: none;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 8px 12px;
     background: transparent;
-    border: 1px solid var(--text);
-    border-radius: 4px;
-    padding: 9px 12px;
-    font: 600 15px var(--font-body);
-    color: var(--text);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-sm);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
     cursor: pointer;
   }
-  .mobile-nav {
+  .menu-toggle-bars {
+    display: inline-flex;
     flex-direction: column;
-    padding: 8px 20px 28px;
-    border-top: 1px solid rgba(26, 26, 23, 0.14);
+    gap: 5px;
+    width: 18px;
   }
-  .mobile-nav a {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 40px;
-    line-height: 1.15;
-    color: var(--text);
-    text-decoration: none;
+  .menu-toggle-bars span {
+    height: 2px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: transform 0.25s var(--ease), opacity 0.2s var(--ease);
   }
-  .mobile-nav:not([hidden]) {
+  .menu-toggle.is-open .menu-toggle-bars span:nth-child(1) {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .menu-toggle.is-open .menu-toggle-bars span:nth-child(2) {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  /* ---- full-screen mobile menu ----------------------------------------- */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    /* Within the header's stacking context, below .bar (z 2) so the close
+       button stays tappable, but above the page and the footer mobile bar. */
+    z-index: 1;
+    background: var(--bg);
+    padding: calc(72px + env(safe-area-inset-top)) var(--pad) calc(24px + env(safe-area-inset-bottom));
     display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    overflow-y: auto;
+    animation: menu-in 0.28s var(--ease-out);
   }
-  @media (max-width: 1179.98px) {
+  .mobile-menu[hidden] {
+    display: none;
+  }
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+  }
+  .mobile-links a {
+    display: block;
+    padding: 8px 0;
+    font-family: var(--font-head);
+    font-size: clamp(38px, 12vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .mobile-links a.current {
+    color: var(--ink-55);
+  }
+  .mobile-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .mobile-phone {
+    font-weight: 700;
+    font-size: 22px;
+    text-decoration: none;
+    color: var(--ink);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  @media (max-width: 859.98px) {
     .desktop-nav,
-    .cta,
-    .logo-full {
+    .header-cta,
+    .logo-sub {
       display: none;
     }
     .menu-toggle {
-      display: block;
+      display: inline-flex;
     }
   }
-  @media (min-width: 1180px) {
-    .mobile-nav {
+  @media (min-width: 860px) {
+    .mobile-menu {
       display: none !important;
     }
   }
-  @media (max-width: 519.98px) {
-    .bar {
-      gap: 20px;
-    }
-    .actions {
-      gap: 12px;
-    }
-    .messenger span {
-      display: none;
-    }
-  }
-  @media (max-width: 419.98px) {
-    .phone {
-      display: none;
-    }
+  /* keep the header stable, not sliding, during a view transition */
+  @media (prefers-reduced-motion: reduce) {
+    .site-header { transition: none; }
   }
 </style>
 
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
-  const nav = document.getElementById('mobile-nav');
-  toggle?.addEventListener('click', () => {
-    const open = nav!.hidden;
-    nav!.hidden = !open;
-    toggle.textContent = open ? 'Затвори' : 'Меню';
-    toggle.setAttribute('aria-expanded', String(open));
-  });
+  // Hide on scroll down, reveal on scroll up, blur once scrolled.
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (header) {
+    let last = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      header.classList.toggle('is-scrolled', y > 4);
+      const menuOpen = document.body.classList.contains('menu-open');
+      if (!menuOpen) {
+        if (y > last && y > 120) header.classList.add('is-hidden');
+        else header.classList.remove('is-hidden');
+      }
+      last = y;
+      ticking = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+    update();
+  }
+
+  // Full-screen mobile menu: open/close, Esc, focus trap, scroll lock.
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (toggle && menu) {
+    const focusable = () =>
+      Array.from(
+        menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+      ).filter((el) => el.offsetParent !== null);
+
+    const label = toggle.querySelector<HTMLElement>('.menu-toggle-text');
+    const open = () => {
+      menu.hidden = false;
+      document.body.classList.add('menu-open');
+      document.body.style.overflow = 'hidden';
+      toggle.classList.add('is-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Затворете менюто');
+      if (label) label.textContent = 'Затвори';
+      header?.classList.remove('is-hidden');
+      focusable()[0]?.focus();
+    };
+    const close = (restore = true) => {
+      menu.hidden = true;
+      document.body.classList.remove('menu-open');
+      document.body.style.overflow = '';
+      toggle.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Отворете менюто');
+      if (label) label.textContent = 'Меню';
+      if (restore) toggle.focus();
+    };
+
+    toggle.addEventListener('click', () => {
+      if (menu.hidden) open();
+      else close();
+    });
+    // Close when a link is chosen.
+    menu.querySelectorAll('a[href]').forEach((a) =>
+      a.addEventListener('click', () => close(false))
+    );
+    document.addEventListener('keydown', (e) => {
+      if (menu.hidden) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close();
+      } else if (e.key === 'Tab') {
+        const items = focusable();
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+    // Close if resized up to desktop.
+    window.matchMedia('(min-width: 860px)').addEventListener('change', (e) => {
+      if (e.matches && !menu.hidden) close(false);
+    });
+  }
 </script>

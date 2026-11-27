@@ -1,0 +1,371 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import { getPublishedCases } from '../lib/cases';
+import hero21cutz from '../assets/img/hero-21cutz.jpg';
+import heroScaffrent from '../assets/img/hero-scaffrent.jpg';
+import photoHairsupply from '../assets/img/photo-hairsupply-product.jpg';
+
+const published = new Map((await getPublishedCases()).map((e) => [e.id, e]));
+
+interface Card {
+  slug: string;
+  title: string;
+  line: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  imagePosition?: string;
+  metric: { value: string; label: string } | null;
+  href: string;
+  linkText: string;
+  external: boolean;
+  caseReady: boolean;
+}
+
+// A published case drives the card's metric + case link; images intentionally
+// match each case page's hero so the card morphs into it on navigation.
+function published_card(
+  slug: string,
+  title: string,
+  line: string,
+  image: ImageMetadata,
+  imageAlt: string
+): Card {
+  const h = published.get(slug)?.data.highlight;
+  return {
+    slug,
+    title,
+    line,
+    image,
+    imageAlt,
+    caseReady: Boolean(published.get(slug)),
+    href: `/proekti/${slug}/`,
+    linkText: 'Вижте казуса',
+    external: false,
+    metric: h ? { value: h.value, label: h.cardLabel ?? h.label } : null,
+  };
+}
+
+// Scaff-Rent has no published case yet, so its card is a clearly-marked
+// placeholder that links to the live site instead of a case page.
+const cards: Card[] = [
+  published_card(
+    '21cutz',
+    '21cutz',
+    'Бръснарница в София. Сайт, Google профил и реклами.',
+    hero21cutz,
+    'Салонът на 21cutz в София'
+  ),
+  {
+    slug: 'scaff-rent',
+    title: 'Scaff-Rent',
+    line: 'Скеле под наем. Сайт и реклами в Google.',
+    image: heroScaffrent,
+    imageAlt: 'Обект на Scaff-Rent',
+    imagePosition: 'center 35%',
+    metric: null,
+    href: 'https://scaff-rent.com/',
+    linkText: 'Вижте сайта',
+    external: true,
+    caseReady: false,
+  },
+  published_card(
+    'hairsupply28',
+    'HairSupply28',
+    'Онлайн магазин. Реклами, имейли и проследяване.',
+    photoHairsupply,
+    'Продукти на HairSupply28'
+  ),
+];
+---
+
+<section class="selected">
+  <div class="selected-inner container-wide">
+    <div class="selected-head">
+      <div data-reveal>
+        <p class="eyebrow">Избрани проекти</p>
+        <h2>Какво сме построили.</h2>
+      </div>
+      <a href="/proekti/" class="link-quiet all-link" data-reveal>
+        Вижте всички проекти
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+
+    <ul class="cards">
+      {
+        cards.map((c) => (
+          <li class="card" data-reveal data-card data-case={c.caseReady ? 'true' : undefined}>
+            <a
+              href={c.href}
+              class="card-link"
+              rel={c.external ? 'noopener' : undefined}
+              target={c.external ? '_blank' : undefined}
+            >
+              <div class="card-media">
+                <Picture
+                  src={c.image}
+                  alt={c.imageAlt}
+                  formats={['avif', 'webp']}
+                  widths={[400, 640, 900]}
+                  sizes="(max-width: 719px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                  loading="lazy"
+                  class="card-img"
+                  style={`${c.imagePosition ? `object-position:${c.imagePosition};` : ''}view-transition-name:vt-case-${c.slug}`}
+                />
+                {!c.caseReady && <span class="card-badge">Казус в подготовка</span>}
+              </div>
+
+              <div class="card-body">
+                <h3>{c.title}</h3>
+                {c.metric ? (
+                  <p class="card-metric">
+                    <span
+                      class="metric-value"
+                      data-countup
+                      data-final={c.metric.value}
+                    >
+                      {c.metric.value}
+                    </span>
+                    <span class="metric-label">{c.metric.label}</span>
+                  </p>
+                ) : (
+                  <p class="card-metric placeholder">
+                    <span class="metric-skel" aria-hidden="true" />
+                    <span class="metric-label">Скоро: един резултат от проекта</span>
+                  </p>
+                )}
+                <p class="card-line">{c.line}</p>
+                <span class="card-cta">{c.linkText}</span>
+              </div>
+            </a>
+            <span class="hover-pill" aria-hidden="true" data-pill>{c.caseReady ? 'Вижте казуса' : 'Вижте сайта'}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .selected-inner {
+    padding-block: var(--section-y);
+  }
+  .selected-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-bottom: clamp(32px, 5vw, 56px);
+  }
+  .selected-head h2 {
+    font-size: var(--t-3xl);
+    margin-top: 10px;
+  }
+  .all-link {
+    white-space: nowrap;
+  }
+
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 2.5vw, 36px);
+  }
+  @media (max-width: 1100px) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 719.98px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    position: relative;
+  }
+  .card-link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .card-media {
+    position: relative;
+    border-radius: var(--r);
+    overflow: hidden;
+    background: var(--tint);
+  }
+  .card-media :global(.card-img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+  .card-link:hover .card-media :global(.card-img),
+  .card-link:focus-visible .card-media :global(.card-img) {
+    transform: scale(1.05);
+  }
+  .card-badge {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    font-size: var(--t-xs);
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(6px);
+    color: var(--ink-70);
+    border: 1px dashed var(--line-strong);
+  }
+
+  .card-body {
+    padding-top: 18px;
+  }
+  .card-body h3 {
+    font-size: var(--t-xl);
+    letter-spacing: -0.02em;
+  }
+  .card-metric {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 12px 0 0;
+  }
+  .metric-value {
+    font-family: var(--font-head);
+    font-size: clamp(38px, 4.6vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .card-metric.placeholder .metric-skel {
+    display: inline-block;
+    width: 56px;
+    height: 30px;
+    border-radius: 8px;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--tint),
+      var(--tint) 6px,
+      rgba(22, 21, 15, 0.06) 6px,
+      rgba(22, 21, 15, 0.06) 12px
+    );
+  }
+  .metric-label {
+    font-size: var(--t-sm);
+    color: var(--ink-70);
+    line-height: 1.3;
+    max-width: 22ch;
+  }
+  .card-line {
+    margin: 12px 0 0;
+    font-size: var(--t-base);
+    color: var(--ink-70);
+    line-height: 1.4;
+    max-width: 34ch;
+  }
+  .card-cta {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: var(--t-sm);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* cursor-following pill (desktop fine-pointer only) */
+  .hover-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--on-ink);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.85);
+    transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hover-pill {
+      display: block;
+    }
+    .card:hover .hover-pill {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+</style>
+
+<script>
+  // Count up the metric number when a card scrolls into view. Preserves any
+  // Cyrillic prefix/suffix (e.g. "8 от 10" animates the 8).
+  (function () {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const els = document.querySelectorAll<HTMLElement>('[data-countup]');
+
+    const run = (el: HTMLElement) => {
+      const final = el.dataset.final || el.textContent || '';
+      const m = final.match(/\d[\d\s]*/);
+      if (!m) return;
+      const raw = m[0];
+      const target = parseInt(raw.replace(/\s/g, ''), 10);
+      if (!isFinite(target)) return;
+      const prefix = final.slice(0, m.index);
+      const suffix = final.slice((m.index || 0) + raw.length);
+      const dur = 1200;
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = prefix + Math.round(target * eased).toLocaleString('bg-BG') + suffix;
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = final;
+      };
+      requestAnimationFrame(step);
+    };
+
+    if (reduce || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          io.unobserve(en.target);
+          run(en.target as HTMLElement);
+        });
+      },
+      { threshold: 0.6 }
+    );
+    els.forEach((el) => io.observe(el));
+
+    // Cursor-following "Вижте казуса" pill on desktop.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll<HTMLElement>('[data-card]').forEach((cardEl) => {
+        const pill = cardEl.querySelector<HTMLElement>('[data-pill]');
+        if (!pill) return;
+        cardEl.addEventListener('pointermove', (e) => {
+          const r = cardEl.getBoundingClientRect();
+          pill.style.left = e.clientX - r.left + 'px';
+          pill.style.top = e.clientY - r.top + 'px';
+        });
+      });
+    }
+  })();
+</script>
