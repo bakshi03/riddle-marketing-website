@@ -5,7 +5,7 @@
 const SITE_PRICE_FROM: number | null = null;
 // TODO: начална месечна цена за управление на реклами в евро. null скрива изречението.
 const ADS_MGMT_PRICE_FROM: number | null = null;
-// TODO: обичаен начален месечен рекламен бюджет за местен бизнес в евро. null скрива изречението.
+// TODO: обичаен начален месечен рекламен бюджет за бизнес в евро. null скрива изречението.
 const LOCAL_ADS_BUDGET_FROM: number | null = null;
 // TODO: отговор на „Издавате ли фактура?“. null скрива целия въпрос.
 const INVOICE_ANSWER: string | null = null;
@@ -23,7 +23,7 @@ const priceAnswer = [
 
 const budgetAnswer = [
   LOCAL_ADS_BUDGET_FROM !== null
-    ? `За местен бизнес обикновено започваме от ${LOCAL_ADS_BUDGET_FROM} € на месец, платени директно на Google или Meta.`
+    ? `За бизнес обикновено започваме от ${LOCAL_ADS_BUDGET_FROM} € на месец, платени директно на Google или Meta.`
     : null,
   // Същото число живее в src/content/cases/21cutz.md (рекламен бюджет 272 €).
   'За 21cutz бяха 272 € от средата на септември до края на октомври.',

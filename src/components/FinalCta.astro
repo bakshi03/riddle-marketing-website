@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import CtaButton from './CtaButton.astro';
-import { PHONE_DISPLAY, PHONE_HREF, VIBER_URL, CAL_LINK, BOOKING_URL } from '../lib/site';
+import { PHONE_DISPLAY, PHONE_HREF, VIBER_URL, CAL_LINK } from '../lib/site';
 import viberLogo from '../assets/img/logo-viber.png';
 
 // The one strongest block on the page: dark, full-width, with the booking
@@ -78,12 +78,9 @@ const points = [
         </span>
         <p class="fc-embed-title">Изберете ден и час.</p>
         <p class="fc-embed-note">
-          Избирате свободен ден в календара, после удобен час — отваря се за секунди.
+          Избирате свободен ден в календара, после удобен час.
         </p>
         <CtaButton location="final_cta" block />
-        <p class="fc-embed-alt">
-          Или направо в <a href={BOOKING_URL}>календара</a>.
-        </p>
       </div>
     </div>
   </div>
