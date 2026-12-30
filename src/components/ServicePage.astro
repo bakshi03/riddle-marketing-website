@@ -8,7 +8,6 @@ import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Faq from './Faq.astro';
-import Placeholder from './Placeholder.astro';
 
 interface Props {
   title: string;
@@ -65,9 +64,7 @@ const calUrl = BOOKING_URL;
       <div class="sv-example-text">
         <p class="sv-example-label">Истински пример</p>
         <p class="sv-example-client">{exampleClient}</p>
-        <p class="sv-example-result">
-          {exampleResult ? exampleResult : <Placeholder note="резултат с число и за какъв период" />}
-        </p>
+        {exampleResult && <p class="sv-example-result">{exampleResult}</p>}
       </div>
     </div>
   </section>
@@ -95,9 +92,6 @@ const calUrl = BOOKING_URL;
           steps.map((step, i) => (
             <div class:list={['sv-step', `indent-${i}`]}>
               <p class="sv-step-text">{step}</p>
-              <p class="sv-step-timing">
-                <Placeholder note="срок" />
-              </p>
             </div>
           ))
         }
@@ -105,29 +99,23 @@ const calUrl = BOOKING_URL;
     </div>
   </section>
 
-  <section class="sv-not">
-    <div class="sv-not-inner">
-      <h2>Кога не Ви трябва</h2>
-      {
-        whenNot ? (
+  {
+    whenNot && (
+      <section class="sv-not">
+        <div class="sv-not-inner">
+          <h2>Кога не Ви трябва</h2>
           <div class="sv-not-case">
             <p class="situation">{whenNot.situation}</p>
             <p class="verdict">{whenNot.verdict}</p>
           </div>
-        ) : (
-          <div class="sv-not-case">
-            <p class="situation">
-              <Placeholder note="кога не Ви трябва тази услуга, с кратка присъда" />
-            </p>
-          </div>
-        )
-      }
-    </div>
-  </section>
+        </div>
+      </section>
+    )
+  }
 
   <slot name="extra" />
 
-  <Faq items={faq} />
+  <Faq items={faq.filter((i) => i.a)} />
 
   <Footer />
 </Base>

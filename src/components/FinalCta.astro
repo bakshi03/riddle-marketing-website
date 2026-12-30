@@ -247,4 +247,12 @@ const points = [
   .fc-embed-alt a {
     text-underline-offset: 3px;
   }
+  /* .fc-embed-card is a light card nested inside this section's dark .on-ink
+     context, so the CtaButton's .cta-micro would otherwise inherit the
+     dim on-ink color and fail contrast. Override back to an ink tier that
+     reads on the light card. :global() is required since CtaButton renders
+     .cta-micro with its own scope attribute, not this component's. */
+  .fc-embed-card :global(.cta-micro) {
+    color: var(--ink-70);
+  }
 </style>
