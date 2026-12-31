@@ -15,6 +15,9 @@ import Faq from './Faq.astro';
 interface Props {
   title: string;
   description: string;
+  /** Short plain-language service name — used for the breadcrumb trail and
+   * the Service schema's `serviceType` (SEO: internal-linking + schema). */
+  name: string;
   headline: string;
   opening: string;
   problem?: string;
@@ -25,11 +28,15 @@ interface Props {
   notForWhom?: string[];
   steps: string[];
   faq: { q: string; a?: string }[];
+  /** 2–4 genuinely related sibling services, descriptive anchor text, no
+   * invented facts (spec §2.2 Hub + spokes — mutual internal linking). */
+  related?: { label: string; href: string; text: string }[];
 }
 
 const {
   title,
   description,
+  name,
   headline,
   opening,
   problem,
@@ -40,15 +47,27 @@ const {
   notForWhom,
   steps,
   faq,
+  related,
 } = Astro.props;
 
 import { PHONE_DISPLAY, PHONE_HREF, BOOKING_URL } from '../lib/site';
 
 const calUrl = BOOKING_URL;
 const hasWho = (forWhom && forWhom.length) || (notForWhom && notForWhom.length);
+const breadcrumbs = [
+  { name: 'Начало', path: '/' },
+  { name: 'Услуги', path: '/uslugi/' },
+  { name, path: Astro.url.pathname },
+];
 ---
 
-<Base title={title} description={description}>
+<Base
+  title={title}
+  description={description}
+  breadcrumbs={breadcrumbs}
+  service={{ name, description }}
+  faqItems={faq}
+>
   <Header current="services" />
 
   <section class="sv-hero">
@@ -142,6 +161,23 @@ const hasWho = (forWhom && forWhom.length) || (notForWhom && notForWhom.length);
   <slot name="extra" />
 
   <Faq items={faq.filter((i) => i.a)} />
+
+  {
+    related && related.length > 0 && (
+      <section class="sv-related">
+        <div class="sv-related-inner">
+          <h2>Свързани услуги</h2>
+          <ul>
+            {related.map((r) => (
+              <li>
+                <a href={r.href}>{r.label}</a> — {r.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   <Footer />
 </Base>
@@ -349,5 +385,41 @@ const hasWho = (forWhom && forWhom.length) || (notForWhom && notForWhom.length);
     font-size: clamp(30px, 3.4vw, 52px);
     line-height: 0.95;
     max-width: 24ch;
+  }
+
+  /* „Свързани услуги" — plain text links, never the yellow accent (that
+     stays reserved for the booking CTA). */
+  .sv-related {
+    border-top: 1px solid var(--line);
+  }
+  .sv-related-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px);
+  }
+  .sv-related h2 {
+    margin: 0 0 20px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(28px, 2.6vw, 40px);
+  }
+  .sv-related ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sv-related li {
+    font-size: var(--t-base);
+    line-height: 1.5;
+    color: var(--ink-70);
+    max-width: 72ch;
+  }
+  .sv-related a {
+    color: var(--ink);
+    font-weight: 700;
+    text-underline-offset: 3px;
   }
 </style>

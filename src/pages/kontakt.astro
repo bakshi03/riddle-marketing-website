@@ -13,6 +13,11 @@ import { faq } from '../data/faq';
 <Base
   title={`Контакт: ${PHONE_DISPLAY} | Riddle Marketing`}
   description={`Обадете се на ${PHONE_DISPLAY} или запазете безплатен 30-минутен разговор. Пишете ни и във Viber или по имейл — отговаряме до един работен ден.`}
+  breadcrumbs={[
+    { name: 'Начало', path: '/' },
+    { name: 'Контакт', path: '/kontakt/' },
+  ]}
+  faqItems={faq}
 >
   <Header current="contact" />
 

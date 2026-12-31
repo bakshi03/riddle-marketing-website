@@ -1,4 +1,4 @@
-# Riddle Marketing — riddle-digital.com
+# Riddle Marketing — riddle-marketing.com
 
 Статичен маркетингов сайт на Riddle Marketing, изграден с [Astro](https://astro.build). Езикът на сайта е български.
 
@@ -42,7 +42,7 @@ PUBLIC_GA4_ID=G-XXXXXXXXXX
 - Output directory: `dist`
 - Environment: задайте `PUBLIC_GTM_ID` (и по желание `PUBLIC_GA4_ID`)
 
-`sitemap-index.xml` и `robots.txt` се генерират/копират автоматично; каноничните URL-и сочат към `https://riddle-digital.com`.
+`sitemap-index.xml` и `robots.txt` се генерират/копират автоматично; каноничните URL-и сочат към `https://riddle-marketing.com`.
 
 ## Структура
 
