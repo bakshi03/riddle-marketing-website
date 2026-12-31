@@ -61,6 +61,24 @@ structural choice in the spec cites a research finding.
 Nothing ships without the qa-tester confirming it in a real browser at mobile +
 desktop widths, with a green `npm run build`. (Harness workflow in `CLAUDE.md`.)
 
+## Resolved owner decisions (2026-12-31) — BINDING
+
+These answer the spec's load-bearing open questions. Build agents must obey them.
+
+1. **No prices on the site.** No "от X лв.", no numbers. Each service explains
+   plainly *how* pricing is formed / that it's discussed on the free call. Remove
+   the price constants and price-dependent FAQ lines in `src/data/faq.ts`.
+2. **Service-area, no physical address.** Consistent with the privacy policy's
+   no-address decision: state "работим в цяла България / онлайн" (service area),
+   not a street address. LocalBusiness schema uses `areaServed`, not a postal
+   address. Still show the clickable phone + email.
+3. **Agency voice, no named person.** No founder/team section, no personal name or
+   photo anywhere. Write in Riddle's agency voice. (The research's "founder
+   presence" trust lever is intentionally NOT used; lean harder on the other
+   levers — specificity of process, transparency, risk reversal, flawless site.)
+4. **No city pages.** Service-area only; geography lives in schema `areaServed`.
+   Do not create per-city pages.
+
 ## The real business (ground truth)
 
 - Riddle Marketing — a Bulgarian digital marketing agency.

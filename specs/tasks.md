@@ -1,0 +1,79 @@
+# Tasks — Riddle Marketing rebuild
+
+Spec Kit stage 4. Ordered, checkable work items. Status: [ ] todo · [~] doing ·
+[x] done. Each phase ends with a green `npm run build`.
+
+## Phase 1 — Foundation & cleanup
+- [ ] 1.1 Delete case-study content: `src/content/cases/*`, `cases` collection in
+  `src/content.config.ts`, `src/lib/cases.ts`, `src/data/projects.ts`.
+- [ ] 1.2 Delete components: `ResultsCompare.astro`, `SelectedProjects.astro`,
+  `ProjectCard.astro`; remove their usages.
+- [ ] 1.3 Delete pages: `src/pages/proekti/index.astro`,
+  `src/pages/proekti/[slug].astro`.
+- [ ] 1.4 Scrub invented facts in `src/data/faq.ts` (price constants + price lines,
+  `INVOICE_ANSWER` etc. → either real owner text or remove the line; NO prices).
+- [ ] 1.5 Remove client logo wall + client photo from `src/pages/za-nas.astro`;
+  remove client imagery from `src/pages/uslugi/index.astro`.
+- [ ] 1.6 Header: nav → `Услуги · Как работим · За нас · Контакт` + persistent
+  "Запазете разговор"; drop `Проекти`.
+- [ ] 1.7 Footer: CTA band → service + legal columns → service-area NAP block
+  (no address), link to Riddle GBP ([ПОПЪЛНИ] GBP url).
+- [ ] 1.8 Add `src/pages/404.astro`; add redirects for `/proekti` and `/proekti/*`
+  (astro config `redirects`).
+- [ ] 1.9 `npm run build` green.
+
+## Phase 2 — Home
+- [ ] 2.1 Hero: outcome-minus-pain headline (plain BG), audience-named subheadline,
+  one CTA, real dashboard visual, one metric-free trust line.
+- [ ] 2.2 Trust band (replaces proof/logo row): who we help + tools + "one system"
+  + no-lock-in promise. No numbers.
+- [ ] 2.3 Services summary cards (5), each → its page.
+- [ ] 2.4 How-we-work preview (3-4 steps, time as ranges).
+- [ ] 2.5 Closing CTA band (+ "reply within 1 working day").
+- [ ] 2.6 Remove founder note from plan (agency voice decision) — ensure none.
+- [ ] 2.7 `npm run build` green.
+
+## Phase 3 — Services hub + 5 service pages
+- [ ] 3.1 Rework `ServicePage.astro`: replace client-example block with metric-free
+  "Какво точно правим" specificity block; keep graceful degradation.
+- [ ] 3.2 Lean `/uslugi/` hub: routing to the five, no client imagery.
+- [ ] 3.3–3.7 Rewrite each service page on the skeleton (hero → problem/PAS →
+  "Ето какво получавате" → за кого е/не е → как работим → FAQ → CTA), one named
+  reader each, NO prices, NO numbers: `sait`, `google-biznes-profil`,
+  `reklami-google`, `reklami-facebook-instagram`, `prosledyavane`
+  (measurement framed as clarity/control, not reported results).
+- [ ] 3.8 `npm run build` green.
+
+## Phase 4 — How We Work + About + Contact
+- [ ] 4.1 New `/kak-rabotim/`: full process, what client provides per step, time
+  ranges, what's included/not, risk reversal.
+- [ ] 4.2 Rewrite `/za-nas/` in agency voice (no person): who we help, how we work,
+  honest "when you don't need us", tools.
+- [ ] 4.3 `/kontakt/`: phone/email/Viber (+ WhatsApp/Messenger if provided),
+  service-area statement, consent-compliant lead form (hidden until endpoint set).
+- [ ] 4.4 `npm run build` green.
+
+## Phase 5 — SEO / schema / GDPR / a11y / technical
+- [ ] 5.1 Per-page titles + meta descriptions (BG, benefit-first, ≤60 / ~155).
+- [ ] 5.2 Schema: `LocalBusiness` (areaServed, no address) + per-page `Service` +
+  `FAQPage` + `BreadcrumbList`. No Review/AggregateRating.
+- [ ] 5.3 GDPR: ConsentBanner + form consent checkbox + privacy link + consent mode.
+- [ ] 5.4 Accessibility pass: contrast, focus states, alt text, tap targets, labels.
+- [ ] 5.5 Confirm sitemap/robots correct; canonicals to prod domain (reconcile
+  riddle-digital.com vs riddle-marketing.com).
+- [ ] 5.6 Booking confirmation `dataLayer` event.
+- [ ] 5.7 `npm run build` green.
+
+## Phase 6 — QA & launch
+- [ ] 6.1 qa-tester full browser pass: all pages, mobile (~390px) + desktop
+  (~1280px), console clean, single-accent CTA, Вие/Ви, AA contrast, CTAs → site.ts.
+- [ ] 6.2 Fix findings; re-verify.
+- [ ] 6.3 Merge `rebuild/spec-driven` → main; push.
+
+## Owner-input still needed (tracked as [ПОПЪЛНИ], never invented)
+- Team cal.com booking link (`BOOKING_URL` has a personal name).
+- Lead-form endpoint (`FORM_ENDPOINT`) — form hidden until set.
+- WhatsApp / Messenger links (optional, recommended for this audience).
+- Riddle's own Google Business Profile URL (footer).
+- Any service FAQ answers that need a real operational detail.
+- Old-site URL list beyond `/proekti/*`, for the redirect map.
