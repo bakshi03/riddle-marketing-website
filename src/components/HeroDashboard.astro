@@ -1,26 +1,19 @@
 ---
-// A believable "client results" dashboard rendered on a phone — no screenshot,
-// all CSS/SVG. A headline KPI counts up, a trend line draws in, channel rows
-// show where clients come from, and a "new enquiry" toast slides in on a loop.
-// The whole thing scales from one number: .phone font-size (tied to the phone
-// height, which is capped to a fraction of the viewport), and every inner size
-// is in em — so it stays crisp at any size and the hero always fits one screen.
-// Numbers are illustrative and labelled "Примерно табло".
+// A schematic "tracking dashboard" illustration rendered on a phone — no
+// screenshot, all CSS/SVG. It signals "we build tracking/measurement" without
+// showing any real or invented numbers: every value is an abstract shape
+// (placeholder bar, generic-width bar, decorative line, skeleton rows).
+// Per the site constitution (Principle 1 — truth only): no fabricated metrics,
+// percentages, deltas, or "a lead just arrived" results-proof events.
 const channels = [
-  { label: 'Google реклами', pct: 58, cls: 'c-google' },
-  { label: 'Meta реклами', pct: 29, cls: 'c-meta' },
-  { label: 'Органично', pct: 13, cls: 'c-organic' },
+  { label: 'Google реклами', cls: 'c-google' },
+  { label: 'Meta реклами', cls: 'c-meta' },
+  { label: 'Органично', cls: 'c-organic' },
 ];
-// 7-day trend as points on a 100x40 grid (y inverted: smaller = higher).
-const pts = [34, 30, 31, 24, 26, 18, 12];
-const chartW = 100;
-const stepX = chartW / (pts.length - 1);
-const line = pts.map((y, i) => `${(i * stepX).toFixed(1)},${y}`).join(' ');
-const area = `0,40 ${line} ${chartW},40`;
 ---
 
 <div class="hero-visual" aria-hidden="true">
-  <div class="phone" data-hero-dash>
+  <div class="phone">
     <span class="phone-notch"></span>
     <div class="screen">
       <div class="scr-top">
@@ -30,28 +23,29 @@ const area = `0,40 ${line} ${chartW},40`;
 
       <div class="kpi">
         <span class="kpi-label">Клиенти от реклама</span>
-        <div class="kpi-row">
-          <span class="kpi-value" data-count data-start="128" data-suffix="">128</span>
-          <span class="kpi-delta">▲ 18%</span>
-        </div>
-        <span class="kpi-sub">спрямо миналия месец</span>
+        <span class="kpi-shape"></span>
       </div>
 
       <div class="chart">
-        <div class="chart-head"><span>Последни 7 дни</span><span class="chart-up">▲</span></div>
+        <span class="chart-head">Тенденция</span>
         <svg class="chart-svg" viewBox="0 0 100 40" preserveAspectRatio="none" role="presentation">
           <defs>
             <linearGradient id="hd-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#46d17f" stop-opacity="0.38" />
-              <stop offset="1" stop-color="#46d17f" stop-opacity="0" />
+              <stop offset="0" stop-color="#9aa89f" stop-opacity="0.32" />
+              <stop offset="1" stop-color="#9aa89f" stop-opacity="0" />
             </linearGradient>
           </defs>
-          <polyline class="chart-area" points={area} fill="url(#hd-fill)" stroke="none" />
+          <polyline
+            class="chart-area"
+            points="0,40 0,26 14,29 28,20 42,24 56,15 70,19 84,11 100,14 100,40"
+            fill="url(#hd-fill)"
+            stroke="none"
+          />
           <polyline
             class="chart-line"
-            points={line}
+            points="0,26 14,29 28,20 42,24 56,15 70,19 84,11 100,14"
             fill="none"
-            stroke="#7ee6a6"
+            stroke="#cfd6d1"
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -67,29 +61,21 @@ const area = `0,40 ${line} ${chartW},40`;
               <span class="chan-dot" />
               <span class="chan-label">{c.label}</span>
               <span class="chan-bar">
-                <span class="chan-fill" style={`--w:${c.pct}%`} />
+                <span class="chan-fill" />
               </span>
-              <span class="chan-pct">{c.pct}%</span>
             </div>
           ))
         }
       </div>
 
-      <div class="noti" data-noti>
-        <span class="noti-ico">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-            <path d="M6.5 3.5 9 4l1 4-2 1.5a12 12 0 0 0 6.5 6.5L16 14l4 1 .5 2.5a2 2 0 0 1-2 2.5A16 16 0 0 1 4 7a2 2 0 0 1 2.5-2z" stroke-linejoin="round" />
-          </svg>
-        </span>
-        <span class="noti-text">
-          <strong>Ново запитване</strong>
-          <span>от Google реклама</span>
-        </span>
-        <span class="noti-time">сега</span>
+      <div class="rows">
+        <span class="row"><span class="row-ico"></span><span class="row-bar row-a"></span><span class="row-bar row-b"></span></span>
+        <span class="row"><span class="row-ico"></span><span class="row-bar row-a"></span><span class="row-bar row-b"></span></span>
+        <span class="row"><span class="row-ico"></span><span class="row-bar row-a"></span><span class="row-bar row-b"></span></span>
       </div>
     </div>
   </div>
-  <p class="visual-cap">Примерно табло. Числата са примерни.</p>
+  <p class="visual-cap">Примерен изглед на таблото за проследяване.</p>
 </div>
 
 <style>
@@ -152,12 +138,12 @@ const area = `0,40 ${line} ${chartW},40`;
     width: 0.72em;
     height: 0.72em;
     border-radius: 50%;
-    background: #46d17f;
+    background: #6a8a76;
     animation: pulse 2.4s ease-out infinite;
   }
   @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(70, 209, 127, 0.5); }
-    70%, 100% { box-shadow: 0 0 0 0.7em rgba(70, 209, 127, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(106, 138, 118, 0.5); }
+    70%, 100% { box-shadow: 0 0 0 0.7em rgba(106, 138, 118, 0); }
   }
   .scr-label {
     font-size: 1.05em;
@@ -171,32 +157,19 @@ const area = `0,40 ${line} ${chartW},40`;
   .kpi {
     display: flex;
     flex-direction: column;
-    gap: 0.3em;
+    gap: 0.6em;
   }
   .kpi-label {
     font-size: 1.15em;
     color: rgba(244, 241, 234, 0.62);
   }
-  .kpi-row {
-    display: flex;
-    align-items: baseline;
-    gap: 0.7em;
-  }
-  .kpi-value {
-    font-size: 4em;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  .kpi-delta {
-    font-size: 1.15em;
-    font-weight: 700;
-    color: #7ee6a6;
-  }
-  .kpi-sub {
-    font-size: 0.95em;
-    color: rgba(244, 241, 234, 0.45);
+  /* Abstract placeholder shape standing in for a value — no number, ever. */
+  .kpi-shape {
+    display: block;
+    width: 48%;
+    height: 1.9em;
+    border-radius: 0.6em;
+    background: rgba(244, 241, 234, 0.14);
   }
 
   .chart {
@@ -209,12 +182,9 @@ const area = `0,40 ${line} ${chartW},40`;
     gap: 0.7em;
   }
   .chart-head {
-    display: flex;
-    justify-content: space-between;
     font-size: 1.05em;
     color: rgba(244, 241, 234, 0.55);
   }
-  .chart-up { color: #46d17f; }
   .chart-svg {
     width: 100%;
     height: 5.2em;
@@ -228,7 +198,7 @@ const area = `0,40 ${line} ${chartW},40`;
   }
   .chan {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto 1fr;
     align-items: center;
     column-gap: 0.9em;
     font-size: 1.1em;
@@ -251,68 +221,49 @@ const area = `0,40 ${line} ${chartW},40`;
   .chan-fill {
     display: block;
     height: 100%;
-    width: var(--w);
     border-radius: inherit;
     transform-origin: left;
     animation: chan-grow 1s var(--ease-out) backwards;
   }
-  .chan-pct {
-    grid-row: 1;
-    font-variant-numeric: tabular-nums;
-    color: rgba(244, 241, 234, 0.9);
-    font-weight: 600;
-  }
-  .c-google .chan-dot, .c-google .chan-fill { background: #4285f4; }
-  .c-meta .chan-dot, .c-meta .chan-fill { background: #b36ad1; }
-  .c-organic .chan-dot, .c-organic .chan-fill { background: #46d17f; }
+  /* Generic, decorative widths — not derived from any figure. */
+  .c-google .chan-fill { width: 72%; }
+  .c-meta .chan-fill { width: 48%; }
+  .c-organic .chan-fill { width: 30%; }
+  .c-google .chan-dot, .c-google .chan-fill { background: #7c93a8; }
+  .c-meta .chan-dot, .c-meta .chan-fill { background: #9a8aad; }
+  .c-organic .chan-dot, .c-organic .chan-fill { background: #8aa894; }
   @keyframes chan-grow {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
   }
 
-  .noti {
-    position: absolute;
-    left: 1.6em;
-    right: 1.6em;
-    bottom: 1.4em;
-    display: flex;
-    align-items: center;
-    gap: 0.9em;
-    padding: 0.9em 1.1em;
-    background: rgba(18, 26, 22, 0.92);
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(70, 209, 127, 0.3);
-    border-radius: 1.4em;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-    transform: translateY(170%);
-    opacity: 0;
-  }
-  .noti.show { animation: noti-cycle 5.2s var(--ease) both; }
-  @keyframes noti-cycle {
-    0% { transform: translateY(170%); opacity: 0; }
-    10%, 82% { transform: translateY(0); opacity: 1; }
-    100% { transform: translateY(170%); opacity: 0; }
-  }
-  .noti-ico {
-    flex: 0 0 auto;
-    width: 2.6em;
-    height: 2.6em;
-    display: grid;
-    place-items: center;
-    border-radius: 0.9em;
-    background: rgba(70, 209, 127, 0.18);
-    color: #7ee6a6;
-  }
-  .noti-ico svg { width: 1.4em; height: 1.4em; }
-  .noti-text {
+  /* Generic "table rows" chrome — inert UI dressing, not an event or result. */
+  .rows {
     display: flex;
     flex-direction: column;
-    line-height: 1.2;
-    margin-right: auto;
+    gap: 0.7em;
+    margin-top: auto;
   }
-  .noti-text strong { font-size: 1.15em; }
-  .noti-text span { font-size: 0.95em; color: rgba(244, 241, 234, 0.6); }
-  .noti-time { font-size: 0.9em; color: rgba(244, 241, 234, 0.5); }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+  }
+  .row-ico {
+    flex: 0 0 auto;
+    width: 1.7em;
+    height: 1.7em;
+    border-radius: 0.6em;
+    background: rgba(244, 241, 234, 0.08);
+  }
+  .row-bar {
+    display: block;
+    height: 0.65em;
+    border-radius: 999px;
+    background: rgba(244, 241, 234, 0.1);
+  }
+  .row-a { flex: 1 1 auto; }
+  .row-b { flex: 0 0 18%; }
 
   .visual-cap {
     font-size: var(--t-xs);
@@ -342,75 +293,3 @@ const area = `0,40 ${line} ${chartW},40`;
     .chan-fill { animation: none; }
   }
 </style>
-
-<script>
-  (function () {
-    const root = document.querySelector<HTMLElement>('[data-hero-dash]');
-    if (!root) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const counters = Array.from(root.querySelectorAll<HTMLElement>('[data-count]'));
-    const noti = root.querySelector<HTMLElement>('[data-noti]');
-
-    const state = counters.map((el) => ({
-      el,
-      value: parseInt(el.dataset.start || '0', 10),
-      suffix: el.dataset.suffix || '',
-    }));
-    const render = (s: (typeof state)[number]) => {
-      s.el.textContent = s.value.toLocaleString('bg-BG') + s.suffix;
-    };
-
-    if (reduce) {
-      state.forEach((s) => {
-        s.value += 3;
-        render(s);
-      });
-      return;
-    }
-
-    let running = false;
-    let tickTimer = 0;
-    let notiTimer = 0;
-
-    const bump = () => {
-      const s = state[0];
-      if (!s) return;
-      s.value += 1;
-      render(s);
-    };
-    const fireNoti = () => {
-      if (!noti) return;
-      noti.classList.remove('show');
-      void noti.offsetWidth; // reflow to restart
-      noti.classList.add('show');
-      if (state[0]) {
-        state[0].value += 1;
-        render(state[0]);
-      }
-    };
-
-    const start = () => {
-      if (running) return;
-      running = true;
-      tickTimer = window.setInterval(bump, 3200);
-      notiTimer = window.setInterval(fireNoti, 6200);
-      window.setTimeout(fireNoti, 2000);
-    };
-    const stop = () => {
-      running = false;
-      clearInterval(tickTimer);
-      clearInterval(notiTimer);
-    };
-
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(
-        (entries) => entries.forEach((en) => (en.isIntersecting ? start() : stop())),
-        { threshold: 0.2 }
-      );
-      io.observe(root);
-    } else {
-      start();
-    }
-    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-  })();
-</script>
