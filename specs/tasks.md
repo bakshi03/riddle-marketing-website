@@ -34,16 +34,15 @@ Spec Kit stage 4. Ordered, checkable work items. Status: [ ] todo · [~] doing �
 - [x] 2.6 Agency voice, no founder — confirmed none.
 - [x] 2.7 `npm run build` green.
 
-## Phase 3 — Services hub + 5 service pages
-- [ ] 3.1 Rework `ServicePage.astro`: replace client-example block with metric-free
-  "Какво точно правим" specificity block; keep graceful degradation.
-- [ ] 3.2 Lean `/uslugi/` hub: routing to the five, no client imagery.
-- [ ] 3.3–3.7 Rewrite each service page on the skeleton (hero → problem/PAS →
-  "Ето какво получавате" → за кого е/не е → как работим → FAQ → CTA), one named
-  reader each, NO prices, NO numbers: `sait`, `google-biznes-profil`,
-  `reklami-google`, `reklami-facebook-instagram`, `prosledyavane`
-  (measurement framed as clarity/control, not reported results).
-- [ ] 3.8 `npm run build` green.
+## Phase 3 — Services hub + 5 service pages  ✅ DONE (build green)
+- [x] 3.1 Reworked `ServicePage.astro`: client-example block → metric-free
+  "Какво точно правим"; new props (problem/whatWeDo/forWhom/notForWhom); graceful
+  degradation on all optional sections.
+- [x] 3.2 Lean `/uslugi/` hub: 5 cards → spokes, qualify-out-loud touch, no imagery.
+- [x] 3.3–3.7 All 5 service pages rewritten on the skeleton, one named reader each,
+  NO prices/numbers; measurement framed as clarity/control. (Fixed a stray ASCII
+  quote in reklami-google that broke the build.)
+- [x] 3.8 `npm run build` green (12 pages).
 
 ## Phase 4 — How We Work + About + Contact
 - [ ] 4.1 New `/kak-rabotim/`: full process, what client provides per step, time
