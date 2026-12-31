@@ -4,14 +4,15 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Faq from '../components/Faq.astro';
+import CtaButton from '../components/CtaButton.astro';
 import viberLogo from '../assets/img/logo-viber.png';
-import { PHONE_DISPLAY, PHONE_HREF, VIBER_URL, BOOKING_URL, CAL_LINK, EMAIL, FORM_ENDPOINT } from '../lib/site';
+import { PHONE_DISPLAY, PHONE_HREF, VIBER_URL, EMAIL, FORM_ENDPOINT, SERVICE_AREA } from '../lib/site';
 import { faq } from '../data/faq';
 ---
 
 <Base
-  title="Контакт: 0897 853 219 | Riddle Marketing"
-  description="Обадете се на 0897 853 219 или запазете безплатен 30-минутен разговор. Говорите директно с хората, които ще работят по Вашия бизнес."
+  title={`Контакт: ${PHONE_DISPLAY} | Riddle Marketing`}
+  description={`Обадете се на ${PHONE_DISPLAY} или запазете безплатен 30-минутен разговор. Пишете ни и във Viber или по имейл — отговаряме до един работен ден.`}
 >
   <Header current="contact" />
 
@@ -21,13 +22,14 @@ import { faq } from '../data/faq';
       <div class="contact-col">
         <a href={PHONE_HREF} class="big-phone">{PHONE_DISPLAY}</a>
         <div class="cta-row">
-          <a href={BOOKING_URL} class="cta" data-cal-link={CAL_LINK}>Запазете безплатен разговор</a>
+          <CtaButton location="contact-hero" micro={null} />
           <a href={VIBER_URL} class="viber">
             <Image src={viberLogo} alt="" width={52} height={52} class="viber-icon" />
             <span>Пишете във Viber</span>
           </a>
         </div>
         {EMAIL && <a href={`mailto:${EMAIL}`} class="email">{EMAIL}</a>}
+        {SERVICE_AREA && <p class="service-area">{SERVICE_AREA}</p>}
       </div>
       <div class="card">
         <h2>Какво става в тези 30 минути</h2>
@@ -44,8 +46,8 @@ import { faq } from '../data/faq';
       <section class="lead">
         <div class="lead-inner">
           <div class="lead-head">
-            <h2>Безплатен преглед на профила и сайта Ви.</h2>
-            <p>Изпратете ни линк. Ще Ви кажем какво бихме подобрили първо.</p>
+            <h2>Предпочитате ние да Ви потърсим?</h2>
+            <p>Оставете данните си и накратко с какво можем да помогнем. Ще се свържем с Вас до един работен ден.</p>
           </div>
           <form class="lead-form" id="lead-form" data-endpoint={FORM_ENDPOINT}>
             <label>
@@ -53,12 +55,12 @@ import { faq } from '../data/faq';
               <input type="text" name="name" required autocomplete="name" />
             </label>
             <label>
-              <span>Телефон</span>
-              <input type="tel" name="phone" required autocomplete="tel" />
+              <span>Телефон или имейл</span>
+              <input type="text" name="contact" required autocomplete="tel" />
             </label>
             <label>
-              <span>Линк към сайта или профила Ви</span>
-              <input type="url" name="link" required placeholder="https://" />
+              <span>С какво можем да помогнем</span>
+              <input type="text" name="need" required />
             </label>
             <label class="lead-consent">
               <input type="checkbox" name="consent" required />
@@ -158,18 +160,6 @@ import { faq } from '../data/faq';
     gap: 16px 28px;
     align-items: center;
   }
-  .cta {
-    background: var(--accent);
-    color: var(--text);
-    font-weight: 700;
-    font-size: 18px;
-    padding: 20px 28px;
-    border-radius: 4px;
-    text-decoration: none;
-  }
-  .cta:hover {
-    color: var(--text);
-  }
   .viber {
     display: flex;
     align-items: center;
@@ -185,20 +175,12 @@ import { faq } from '../data/faq';
     font-size: 19px;
     font-weight: 600;
   }
-  dl {
-    margin: 24px 0 0;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 14px 32px;
-    font-size: 18px;
-    line-height: 1.4;
-    max-width: 520px;
-  }
-  dt {
-    font-weight: 600;
-  }
-  dd {
+  .service-area {
     margin: 0;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--ink-70);
+    max-width: 36ch;
   }
   .card {
     flex: 0 1 460px;
@@ -206,7 +188,7 @@ import { faq } from '../data/faq';
     max-width: 560px;
     background: var(--bg-alt);
     padding: clamp(28px, 3vw, 44px);
-    border-radius: 4px;
+    border-radius: var(--r);
   }
   .card h2 {
     font-family: var(--font-display);
@@ -218,7 +200,7 @@ import { faq } from '../data/faq';
   .card p {
     margin: 0;
     padding: 18px 0;
-    border-top: 1px solid rgba(26, 26, 23, 0.18);
+    border-top: 1px solid var(--line);
     font-size: 18px;
     line-height: 1.45;
   }
@@ -271,9 +253,9 @@ import { faq } from '../data/faq';
   .lead-form input:not([type='checkbox']) {
     font: 400 18px var(--font-body);
     padding: 14px 16px;
-    border: 1px solid rgba(26, 26, 23, 0.35);
-    border-radius: 4px;
-    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-sm);
+    background: var(--bg);
     color: var(--text);
   }
   .lead-consent {
@@ -286,15 +268,21 @@ import { faq } from '../data/faq';
   .lead-consent input {
     margin-top: 3px;
   }
+  /* Not the primary CTA: the yellow --accent is reserved for the booking
+     button only (brand single-accent rule), so this fallback submit is a
+     solid dark-ink button. */
   .lead-btn {
     align-self: flex-start;
-    background: var(--accent);
-    color: var(--text);
+    background: var(--ink);
+    color: var(--on-ink);
     font: 700 18px var(--font-body);
     padding: 18px 28px;
     border: none;
-    border-radius: 4px;
+    border-radius: var(--r);
     cursor: pointer;
+  }
+  .lead-btn:hover {
+    filter: brightness(1.12);
   }
   .lead-btn:disabled {
     opacity: 0.6;

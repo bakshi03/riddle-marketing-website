@@ -1,0 +1,477 @@
+---
+// How We Work — /kak-rabotim/
+// Process transparency is this page's whole job: it is the metric-free
+// substitute for social proof (research.md → "Building trust without metrics"
+// #3, #5). It spells out the engagement step by step — what happens on the
+// free call, what we do, what you provide at each stage, what is / isn't
+// included, and the risk reversal (no binding contract, cancel anytime, a free
+// no-obligation call, and what you walk away with).
+//
+// Hard rules obeyed: agency voice (no named person / photo); no prices,
+// numbers or metrics; no case studies / client names; polite capitalised
+// Вие/Ви; the yellow accent is only the booking CTA (CtaButton / FinalCta).
+// Timings are never invented — they are stated honestly as "depends on scope,
+// told on the call," matching the confirmed line already in HowWeWork.astro.
+// Contact/booking facts come only from src/lib/site.ts.
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import HowWeWork from '../../components/HowWeWork.astro';
+import PromiseBlock from '../../components/PromiseBlock.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import Faq from '../../components/Faq.astro';
+import { PHONE_DISPLAY, PHONE_HREF } from '../../lib/site';
+
+// The full engagement, spelled out. Each step says what WE do, what YOU
+// provide, and — honestly — how long. These four phases match the overview
+// loop in <HowWeWork />; this section is the detailed expansion of it.
+const steps = [
+  {
+    t: 'Безплатен разговор',
+    we: 'Опознаваме бизнеса Ви — какво предлагате, откъде идват клиентите Ви сега и какво вече сте опитвали. Разглеждаме заедно сайта и профила Ви в Google и казваме честно откъде си струва да започнете и какво все още не Ви трябва.',
+    you: 'Само половин час и достъп да погледнем това, което вече имате. Нищо не подготвяте предварително.',
+    time: 'С какво си тръгвате: ясна първа стъпка — дори ако не продължите с нас. Разговорът е безплатен и без ангажимент.',
+  },
+  {
+    t: 'Ясен план и писмена оферта',
+    we: 'Събираме чутото в конкретен план и Ви пращаме писмена оферта само за това, което Ви трябва — без пакети и без излишни услуги. Цената формираме спрямо обхвата и я виждате, преди да започнем, без скрити условия.',
+    you: 'Да прегледате плана и да кажете „да“ на това, с което сте съгласни. Решението е изцяло Ваше.',
+    time: 'Срок: колкото да обмислите спокойно — не Ви притискаме.',
+  },
+  {
+    t: 'Поемаме настройката и пускаме',
+    we: 'Вършим самата работа според плана — сайт, профил в Google, рекламни кампании или проследяване. Настройваме всичко както трябва, пускаме живо и включваме проследяването, за да виждате какво носи обаждания и запитвания, а не просто трафик.',
+    you: 'Материалите, които имате подръка — лого, текстове или снимки, ако разполагате, и достъп до Вашите акаунти. Каквото нямате, го поемаме ние.',
+    time: 'Срок: зависи от обхвата на работата. Казваме Ви реалистичен срок още на разговора — не изненадваме. Първите данни виждате още на следващия ден след пускането.',
+  },
+  {
+    t: 'Следим и подобряваме',
+    we: 'Гледаме какво работи и местим усилието и бюджета там, където носи резултат. Правим преглед заедно — онлайн или на живо, както Ви е удобно.',
+    you: 'Кратка обратна връзка кои запитвания са се оказали добри клиенти — това ни помага да подобряваме.',
+    time: 'Ангажимент: без дългосрочен обвързващ договор — спирате, когато решите.',
+  },
+];
+
+const included = [
+  'Безплатният разговор и честна насока откъде да започнете.',
+  'Писмен план и оферта само за това, което Ви трябва.',
+  'Цялата настройка, пускането и проследяването.',
+  'Редовен преглед заедно — какво работи и какво да подобрим.',
+];
+
+const excluded = [
+  'Обещания за конкретна позиция в Google — класиране не се купува и никой честен не го гарантира.',
+  'Пакети, които не Ви трябват — вземате само услугите, които ползвате.',
+  'Бързи чудеса — нов сайт или профил набира тежест с времето; казваме Ви какво е реалистично.',
+];
+
+const reassurances = [
+  {
+    t: 'Безплатно и без ангажимент',
+    l: 'Първият разговор е безплатен. Ако преценим, че не можем да Ви бъдем полезни, ще Ви го кажем направо.',
+  },
+  {
+    t: 'Без обвързващ договор',
+    l: 'Няма дългосрочно обвързване. Спирате, когато решите — печелим следващия месец, като сме полезни, не с клауза.',
+  },
+  {
+    t: 'Акаунтите остават Ваши',
+    l: 'Профилът в Google, рекламните акаунти и данните са на Ваше име. Ако спрете, тръгвате си с тях.',
+  },
+  {
+    t: 'Тръгвате си с яснота',
+    l: 'Дори само от разговора получавате ясна първа стъпка — какво да направите първо и какво не Ви трябва още.',
+  },
+];
+
+const faq = [
+  {
+    q: 'Трябва ли да подпиша дългосрочен договор?',
+    a: 'Не. Няма дългосрочно обвързване — спирате, когато решите. Държим да останете, защото сме полезни, а не заради клауза в договор.',
+  },
+  {
+    q: 'Колко време отнема?',
+    a: 'Зависи от обхвата на работата — затова не даваме едно число за всички. Казваме Ви реалистичен срок още на безплатния разговор и не изненадваме. Първите данни виждате още на следващия ден след пускането.',
+  },
+  {
+    q: 'Колко от моето време ще отнеме?',
+    a: 'Малко. От Вас трябват половин час за разговора, одобрение на плана и материалите, които вече имате подръка. Останалото поемаме ние.',
+  },
+  {
+    q: 'Какво става, ако реша да спра?',
+    a: 'Спирате, когато пожелаете. Профилът в Google, рекламните акаунти, сайтът и данните остават на Ваше име и си тръгвате с тях — предаваме всичко чисто.',
+  },
+  {
+    q: 'Кой плаща бюджета за реклама?',
+    a: 'Бюджета плащате директно на Google или Meta — нашата работа е отделна от него. На разговора обсъждаме какъв бюджет е разумен за Вашия бранш и цели, преди да тръгнем.',
+  },
+  {
+    q: 'Разговорът наистина ли е безплатен?',
+    a: 'Да — безплатен и без ангажимент. Разглеждаме заедно сайта и профила Ви и Ви казваме откъде да започнете. Ако не можем да помогнем, ще Ви го кажем честно.',
+  },
+];
+---
+
+<Base
+  title="Как работим: ясен процес, без изненади | Riddle Marketing"
+  description="Вижте стъпка по стъпка как работим: какво става на безплатния разговор, какво поемаме ние и какво — Вие, без обвързващ договор. Запазете безплатен разговор."
+>
+  <Header current="how-we-work" />
+
+  <section class="kr-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Как работим</p>
+      <h1 data-reveal>Знаете точно какво следва — на всяка стъпка.</h1>
+      <div class="kr-hero-foot">
+        <p class="kr-hero-sub" data-reveal>
+          Водим процеса от първия разговор до резултатите. Вие одобрявате плана, ние вършим
+          работата — без жаргон, без пакети и без дългосрочен обвързващ договор.
+        </p>
+        <div class="kr-hero-cta" data-reveal>
+          <CtaButton location="how_hero" />
+          <a href={PHONE_HREF} class="kr-hero-phone">или се обадете: {PHONE_DISPLAY}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <HowWeWork />
+
+  <section class="kr-steps">
+    <div class="wrap">
+      <div class="kr-steps-head">
+        <h2 data-reveal>Как протича, стъпка по стъпка</h2>
+        <p data-reveal>
+          Нищо не е оставено на „ще видим“. На всяка стъпка знаете какво правим ние и какво трябва
+          от Вас.
+        </p>
+      </div>
+      <ol class="kr-step-list">
+        {
+          steps.map((s, i) => (
+            <li class="kr-step" data-reveal>
+              <div class="kr-step-mark">
+                <span class="kr-step-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 class="kr-step-title">{s.t}</h3>
+              </div>
+              <div class="kr-step-body">
+                <p class="kr-step-we">{s.we}</p>
+                <p class="kr-step-row">
+                  <span class="kr-step-label">Какво трябва от Вас</span>
+                  <span>{s.you}</span>
+                </p>
+                <p class="kr-step-row">
+                  <span class="kr-step-label">Добре е да знаете</span>
+                  <span>{s.time}</span>
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="kr-scope">
+    <div class="wrap">
+      <h2 data-reveal>Какво влиза и какво не</h2>
+      <div class="kr-scope-cols">
+        <div class="kr-scope-col" data-reveal>
+          <p class="kr-scope-label is-yes">Влиза</p>
+          <ul>
+            {included.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="kr-scope-col" data-reveal>
+          <p class="kr-scope-label is-no">Не влиза</p>
+          <ul>
+            {excluded.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PromiseBlock />
+
+  <section class="kr-risk">
+    <div class="wrap">
+      <div class="kr-risk-head">
+        <h2 data-reveal>Пробвате без риск</h2>
+        <p data-reveal>Нашата работа е да Ви бъдем полезни, не да Ви заключим.</p>
+      </div>
+      <ul class="kr-risk-list">
+        {
+          reassurances.map((r) => (
+            <li data-reveal>
+              <h3>{r.t}</h3>
+              <p>{r.l}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Faq heading="Чести въпроси за процеса" items={faq} />
+
+  <Footer />
+</Base>
+
+<style>
+  .wrap {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-inline: clamp(20px, 5vw, 72px);
+  }
+
+  /* ---- hero -------------------------------------------------------------- */
+  .kr-hero {
+    padding-block: clamp(56px, 8vw, 128px) clamp(40px, 5vw, 72px);
+  }
+  .kr-hero h1 {
+    margin: 14px 0 0;
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: clamp(44px, 7.5vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    max-width: 16ch;
+  }
+  .kr-hero-foot {
+    margin-top: clamp(32px, 4vw, 56px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 72px;
+    align-items: flex-end;
+  }
+  .kr-hero-sub {
+    flex: 1 1 420px;
+    max-width: 46ch;
+    font-size: var(--t-xl);
+    line-height: 1.4;
+    color: var(--ink-70);
+  }
+  .kr-hero-cta {
+    flex: 0 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .kr-hero-phone {
+    font-size: var(--t-base);
+    font-weight: 500;
+    color: var(--ink-70);
+    text-decoration: none;
+    text-underline-offset: 3px;
+  }
+  .kr-hero-phone:hover {
+    text-decoration: underline;
+    color: var(--ink);
+  }
+
+  /* ---- detailed steps ---------------------------------------------------- */
+  .kr-steps {
+    padding-block: var(--section-y);
+  }
+  .kr-steps-head {
+    max-width: 46ch;
+    margin-bottom: clamp(40px, 5vw, 72px);
+  }
+  .kr-steps-head h2 {
+    font-size: var(--t-3xl);
+  }
+  .kr-steps-head p {
+    margin: 16px 0 0;
+    font-size: var(--t-lg);
+    line-height: 1.45;
+    color: var(--ink-70);
+  }
+  .kr-step-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .kr-step {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.9fr) 1.7fr;
+    gap: 24px clamp(32px, 5vw, 72px);
+    padding: clamp(32px, 4vw, 48px) 0;
+    border-top: 1px solid var(--line);
+  }
+  .kr-step:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .kr-step-mark {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .kr-step-num {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1;
+    color: var(--ink-55);
+    letter-spacing: -0.01em;
+  }
+  .kr-step-title {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: clamp(28px, 3.2vw, 48px);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    max-width: 14ch;
+  }
+  .kr-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .kr-step-we {
+    font-size: clamp(18px, 1.5vw, 22px);
+    line-height: 1.45;
+    max-width: 58ch;
+  }
+  .kr-step-row {
+    display: grid;
+    gap: 4px;
+    max-width: 58ch;
+    font-size: var(--t-base);
+    line-height: 1.45;
+    color: var(--ink-70);
+  }
+  .kr-step-label {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-55);
+  }
+  @media (max-width: 719.98px) {
+    .kr-step {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .kr-step-mark {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 14px;
+    }
+  }
+
+  /* ---- what's included / not ---------------------------------------------- */
+  .kr-scope {
+    background: var(--tint);
+  }
+  .kr-scope .wrap {
+    padding-block: var(--section-y);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 72px;
+    align-items: flex-start;
+  }
+  .kr-scope h2 {
+    flex: 0 1 340px;
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: clamp(40px, 4.6vw, 72px);
+    line-height: 0.92;
+  }
+  .kr-scope-cols {
+    flex: 1 1 560px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 64px;
+  }
+  .kr-scope-col {
+    flex: 1 1 240px;
+  }
+  .kr-scope-label {
+    margin: 0 0 8px;
+    font-size: var(--t-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .kr-scope-label.is-no {
+    color: var(--ink-55);
+  }
+  .kr-scope-col ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kr-scope-col li {
+    position: relative;
+    padding: 16px 0 16px 34px;
+    border-top: 1px solid var(--line);
+    font-size: clamp(17px, 1.4vw, 20px);
+    line-height: 1.4;
+  }
+  /* yes/no marks are ink only — the yellow accent is reserved for the CTA */
+  .kr-scope-col li::before {
+    position: absolute;
+    left: 0;
+    top: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .kr-scope-col:first-child li::before {
+    content: '✓';
+    color: var(--ink);
+  }
+  .kr-scope-col:last-child li::before {
+    content: '–';
+    color: var(--ink-55);
+  }
+
+  /* ---- risk reversal ------------------------------------------------------ */
+  .kr-risk {
+    padding-block: var(--section-y);
+  }
+  .kr-risk-head {
+    max-width: 40ch;
+    margin-bottom: clamp(32px, 4vw, 56px);
+  }
+  .kr-risk-head h2 {
+    font-size: var(--t-3xl);
+  }
+  .kr-risk-head p {
+    margin: 14px 0 0;
+    font-size: var(--t-lg);
+    line-height: 1.45;
+    color: var(--ink-70);
+  }
+  .kr-risk-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: clamp(20px, 2.5vw, 32px);
+  }
+  .kr-risk-list li {
+    padding: clamp(24px, 2.5vw, 32px);
+    background: var(--tint);
+    border-radius: var(--r);
+  }
+  .kr-risk-list h3 {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .kr-risk-list p {
+    margin: 12px 0 0;
+    font-size: var(--t-base);
+    line-height: 1.45;
+    color: var(--ink-70);
+  }
+</style>
