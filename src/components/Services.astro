@@ -16,11 +16,36 @@ const icons: Record<string, string> = {
 };
 
 const services = [
-  { t: 'Сайт и лендинг страници', l: 'Бърз сайт, който превръща посетителите в клиенти.', icon: 'globe' },
-  { t: 'Google бизнес профил', l: 'Да Ви намират в Google и в Maps наблизо.', icon: 'pin' },
-  { t: 'Реклами в Google', l: 'Показвате се точно когато клиентите Ви търсят.', icon: 'search' },
-  { t: 'Реклами във Facebook и Instagram', l: 'Достигате до нови клиенти с Meta реклами.', icon: 'social' },
-  { t: 'Проследяване и измерване', l: 'Табло на живо — виждате откъде идва всеки клиент.', icon: 'chart' },
+  {
+    t: 'Сайт и лендинг страници',
+    l: 'Бърз сайт, който превръща посетителите в клиенти.',
+    icon: 'globe',
+    href: '/uslugi/sait/',
+  },
+  {
+    t: 'Google бизнес профил',
+    l: 'Да Ви намират в Google и в Maps наблизо.',
+    icon: 'pin',
+    href: '/uslugi/google-biznes-profil/',
+  },
+  {
+    t: 'Реклами в Google',
+    l: 'Показвате се точно когато клиентите Ви търсят.',
+    icon: 'search',
+    href: '/uslugi/reklami-google/',
+  },
+  {
+    t: 'Реклами във Facebook и Instagram',
+    l: 'Достигате до нови клиенти с Meta реклами.',
+    icon: 'social',
+    href: '/uslugi/reklami-facebook-instagram/',
+  },
+  {
+    t: 'Проследяване и измерване',
+    l: 'Табло на живо — виждате откъде идва всеки клиент.',
+    icon: 'chart',
+    href: '/uslugi/prosledyavane/',
+  },
 ];
 ---
 
@@ -38,9 +63,12 @@ const services = [
       {
         services.map((s) => (
           <li class="svc" data-reveal>
-            <span class="svc-ico" aria-hidden="true" set:html={icons[s.icon]} />
-            <h3>{s.t}</h3>
-            <p>{s.l}</p>
+            <a class="svc-link-card" href={s.href}>
+              <span class="svc-ico" aria-hidden="true" set:html={icons[s.icon]} />
+              <h3>{s.t}</h3>
+              <p>{s.l}</p>
+              <span class="svc-more" aria-hidden="true">Повече →</span>
+            </a>
           </li>
         ))
       }
@@ -79,13 +107,20 @@ const services = [
   .svc {
     border: 1px solid var(--line);
     border-radius: var(--r-md, 16px);
-    padding: clamp(20px, 2.4vw, 28px);
     background: var(--surface, transparent);
     transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
   }
   .svc:hover {
     border-color: color-mix(in srgb, var(--ink) 28%, var(--line));
     transform: translateY(-2px);
+  }
+  .svc-link-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(20px, 2.4vw, 28px);
+    color: inherit;
+    text-decoration: none;
   }
   .svc-ico {
     display: inline-grid;
@@ -105,6 +140,16 @@ const services = [
     margin: 8px 0 0;
     color: var(--ink-70);
     line-height: 1.5;
+  }
+  .svc-more {
+    margin-top: 16px;
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .svc:hover .svc-more {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .services-foot {
     margin-top: clamp(28px, 3.5vw, 40px);

@@ -6,8 +6,20 @@ import HeroDashboard from '../components/HeroDashboard.astro';
 import ClientsMarquee from '../components/ClientsMarquee.astro';
 import HowWeWork from '../components/HowWeWork.astro';
 import Services from '../components/Services.astro';
+import FinalCta from '../components/FinalCta.astro';
 import CtaButton from '../components/CtaButton.astro';
 import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
+
+// Trust band: no invented numbers, no client logos — who we help, the exact
+// tools we operate (via ClientsMarquee), one "one system" line, and a
+// transparency / no-lock-in promise grounded in confirmed facts (services are
+// taken individually, no forced packages; profile/site ownership can be the
+// client's).
+const promises = [
+  'Вземате само услугите, които Ви трябват — без пакети.',
+  'Профилът Ви в Google и сайтът могат да бъдат изцяло Ваши.',
+  'Без дългосрочен обвързващ договор — спирате, когато решите.',
+];
 ---
 
 <Base
@@ -18,19 +30,19 @@ import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 
   <section class="hero">
     <div class="hero-inner container-wide">
-      <h1 class="hero-h1">
-        <span class="line"><span>Сайтът е</span></span>
-        <span class="line"><span>само началото.</span></span>
-      </h1>
+      <h1 class="hero-h1" data-reveal>Повече клиенти от Google, без сами да се оправяте с реклами.</h1>
+
       <div class="hero-foot">
-        <div class="hero-intro">
+        <div class="hero-intro" data-reveal>
           <p class="hero-sub">
-            От посетители към клиенти. Дизайн, реклама и проследяване в една система, насочена към Вашите резултати.
+            За бизнеси и малки онлайн магазини: сайт, Google бизнес профил, реклами и проследяване —
+            свързани в една система, насочена към клиенти, а не просто трафик.
           </p>
           <div class="hero-cta">
             <CtaButton location="hero" />
             <a href={PHONE_HREF} class="hero-phone">или се обадете: {PHONE_DISPLAY}</a>
           </div>
+          <p class="hero-trust">Ясен процес, истински инструменти, без скрити условия.</p>
         </div>
         <div class="hero-media">
           <HeroDashboard />
@@ -39,69 +51,85 @@ import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
     </div>
   </section>
 
-  <ClientsMarquee />
+  <section class="trust">
+    <div class="trust-inner container">
+      <p class="eyebrow" data-reveal>За кого работим</p>
+      <h2 data-reveal>Една система, не пет отделни агенции.</h2>
+      <p class="trust-lede" data-reveal>
+        Работим със сервизни бизнеси — салони, работилници, кантори, студиа — и с малки онлайн
+        магазини, на които им трябва нещо повече от „просто сайт“. Сайтът, Google профилът,
+        рекламите и проследяването са свързани — всяка част подсилва останалите, вместо да работи
+        сама за себе си.
+      </p>
+    </div>
+
+    <ClientsMarquee />
+
+    <div class="trust-inner container">
+      <ul class="promise-list">
+        {
+          promises.map((p) => (
+            <li data-reveal>
+              <span class="promise-mark" aria-hidden="true">✓</span>
+              <span>{p}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
   <Services />
   <HowWeWork />
+  <FinalCta />
 
-  <Footer />
+  <Footer cta={false} />
 </Base>
 
 <style>
   .hero {
     display: flex;
     flex-direction: column;
-    /* Fill the screen: viewport minus the 72px sticky header. */
+    justify-content: center;
+    /* Fill most of the screen: viewport minus the 72px sticky header. */
     min-height: calc(100vh - 72px);
     min-height: calc(100dvh - 72px);
-    overflow: hidden;
   }
   .hero-inner {
     width: 100%;
-    flex: 1 0 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding-block: clamp(20px, 3.2vw, 44px) clamp(22px, 3.6vw, 52px);
+    padding-block: clamp(32px, 5vw, 64px);
   }
 
-  /* Type leads: the headline spans the full width and dominates — but is capped
-     against the viewport height too, so two lines never push the hero past one
-     screen. */
   .hero-h1 {
     font-family: var(--font-head);
-    font-size: min(clamp(42px, 9vw, 124px), 15dvh);
-    line-height: 0.84;
+    font-weight: 800;
+    font-size: clamp(38px, 6.4vw, 92px);
+    line-height: 0.98;
     letter-spacing: -0.02em;
-  }
-  .hero-h1 .line {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.03em;
-  }
-  .hero-h1 .line > span {
-    display: block;
+    max-width: 17ch;
+    margin: 0;
   }
 
   /* Supporting row under the headline: message + CTA on the left, the small
      dashboard mockup lower-right — not a 50/50 split beside the headline. */
   .hero-foot {
-    margin-top: clamp(16px, 2.4vw, 32px);
+    margin-top: clamp(28px, 4vw, 48px);
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: clamp(20px, 3.5vw, 56px);
+    gap: clamp(28px, 4vw, 56px);
   }
   .hero-intro {
     flex: 1 1 420px;
-    max-width: 560px;
+    max-width: 480px;
   }
   .hero-sub {
     margin: 0;
     font-size: var(--t-xl);
     line-height: 1.4;
     color: var(--ink-70);
-    max-width: 30ch;
+    max-width: 38ch;
   }
   .hero-cta {
     margin-top: clamp(24px, 3vw, 32px);
@@ -120,6 +148,12 @@ import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
   .hero-phone:hover {
     text-decoration: underline;
     color: var(--ink);
+  }
+  .hero-trust {
+    margin: clamp(20px, 2.6vw, 28px) 0 0;
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--ink-55);
   }
 
   .hero-media {
@@ -143,33 +177,52 @@ import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
     }
   }
 
-  /* ---- motion: headline mask reveal, intro fade-up (JS + motion only) ---- */
-  @media (prefers-reduced-motion: no-preference) {
-    html.js .hero-h1 .line > span {
-      transform: translateY(110%);
-      animation: hero-line 0.9s var(--ease-out) forwards;
-    }
-    html.js .hero-h1 .line:nth-child(1) > span {
-      animation-delay: 0.08s;
-    }
-    html.js .hero-h1 .line:nth-child(2) > span {
-      animation-delay: 0.2s;
-    }
-    @keyframes hero-line {
-      to {
-        transform: translateY(0);
-      }
-    }
-    html.js .hero-intro {
-      opacity: 0;
-      transform: translateY(16px);
-      animation: hero-up 0.8s var(--ease-out) 0.5s forwards;
-    }
-    @keyframes hero-up {
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
+  /* ---- trust band ---- */
+  .trust {
+    background: var(--tint);
+  }
+  .trust-inner {
+    padding-block: clamp(32px, 4.5vw, 56px);
+  }
+  .trust h2 {
+    margin: 10px 0 0;
+    font-size: var(--t-3xl);
+    max-width: 18ch;
+  }
+  .trust-lede {
+    margin: 18px 0 0;
+    font-size: var(--t-lg);
+    line-height: 1.5;
+    color: var(--ink-70);
+    max-width: 70ch;
+  }
+  .promise-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: clamp(16px, 2vw, 24px);
+  }
+  .promise-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: var(--t-base);
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .promise-mark {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
   }
 </style>

@@ -22,16 +22,17 @@ Spec Kit stage 4. Ordered, checkable work items. Status: [ ] todo · [~] doing �
   (Astro static needs literal sources, not a wildcard).
 - [x] 1.9 `npm run build` green.
 
-## Phase 2 — Home
-- [ ] 2.1 Hero: outcome-minus-pain headline (plain BG), audience-named subheadline,
-  one CTA, real dashboard visual, one metric-free trust line.
-- [ ] 2.2 Trust band (replaces proof/logo row): who we help + tools + "one system"
-  + no-lock-in promise. No numbers.
-- [ ] 2.3 Services summary cards (5), each → its page.
-- [ ] 2.4 How-we-work preview (3-4 steps, time as ranges).
-- [ ] 2.5 Closing CTA band (+ "reply within 1 working day").
-- [ ] 2.6 Remove founder note from plan (agency voice decision) — ensure none.
-- [ ] 2.7 `npm run build` green.
+## Phase 2 — Home  ✅ DONE (build green)
+- [x] 2.1 Hero: outcome headline, audience-named subheadline, one CTA, dashboard
+  visual, metric-free trust line.
+- [x] 2.2 Trust band: who we help + tools (ClientsMarquee) + "one system" +
+  no-lock-in promise. No numbers.
+- [x] 2.3 Services summary cards (5), each → its page.
+- [x] 2.4 How-we-work preview (4 steps; timeline honestly deferred to the call
+  rather than inventing ranges).
+- [x] 2.5 Closing CTA band (+ "отговаряме до 1 работен ден").
+- [x] 2.6 Agency voice, no founder — confirmed none.
+- [x] 2.7 `npm run build` green.
 
 ## Phase 3 — Services hub + 5 service pages
 - [ ] 3.1 Rework `ServicePage.astro`: replace client-example block with metric-free
