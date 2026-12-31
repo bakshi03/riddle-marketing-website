@@ -3,24 +3,24 @@
 Spec Kit stage 4. Ordered, checkable work items. Status: [ ] todo · [~] doing ·
 [x] done. Each phase ends with a green `npm run build`.
 
-## Phase 1 — Foundation & cleanup
-- [ ] 1.1 Delete case-study content: `src/content/cases/*`, `cases` collection in
+## Phase 1 — Foundation & cleanup  ✅ DONE (build green, 12 pages)
+- [x] 1.1 Delete case-study content: `src/content/cases/*`, `cases` collection in
   `src/content.config.ts`, `src/lib/cases.ts`, `src/data/projects.ts`.
-- [ ] 1.2 Delete components: `ResultsCompare.astro`, `SelectedProjects.astro`,
+- [x] 1.2 Delete components: `ResultsCompare.astro`, `SelectedProjects.astro`,
   `ProjectCard.astro`; remove their usages.
-- [ ] 1.3 Delete pages: `src/pages/proekti/index.astro`,
+- [x] 1.3 Delete pages: `src/pages/proekti/index.astro`,
   `src/pages/proekti/[slug].astro`.
-- [ ] 1.4 Scrub invented facts in `src/data/faq.ts` (price constants + price lines,
-  `INVOICE_ANSWER` etc. → either real owner text or remove the line; NO prices).
-- [ ] 1.5 Remove client logo wall + client photo from `src/pages/za-nas.astro`;
+- [x] 1.4 Scrub invented facts in `src/data/faq.ts` (price constants + price lines
+  removed; price answers rewritten metric-free; `INVOICE_ANSWER` stays hide-until-set).
+- [x] 1.5 Remove client logo wall + client photo from `src/pages/za-nas.astro`;
   remove client imagery from `src/pages/uslugi/index.astro`.
-- [ ] 1.6 Header: nav → `Услуги · Как работим · За нас · Контакт` + persistent
-  "Запазете разговор"; drop `Проекти`.
-- [ ] 1.7 Footer: CTA band → service + legal columns → service-area NAP block
-  (no address), link to Riddle GBP ([ПОПЪЛНИ] GBP url).
-- [ ] 1.8 Add `src/pages/404.astro`; add redirects for `/proekti` and `/proekti/*`
-  (astro config `redirects`).
-- [ ] 1.9 `npm run build` green.
+- [x] 1.6 Header: nav → `Услуги · Как работим · За нас · Контакт` + persistent
+  "Запазете разговор"; `Проекти` dropped.
+- [x] 1.7 Footer: CTA band → service + legal columns → service-area block
+  (no address), GBP link hidden until `GBP_URL` set (no marker shipped).
+- [x] 1.8 Added `src/pages/404.astro`; redirects for `/proekti` + 4 old case slugs
+  (Astro static needs literal sources, not a wildcard).
+- [x] 1.9 `npm run build` green.
 
 ## Phase 2 — Home
 - [ ] 2.1 Hero: outcome-minus-pain headline (plain BG), audience-named subheadline,

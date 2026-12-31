@@ -1,13 +1,7 @@
 ---
-import { Picture, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import logo21cutz from '../assets/img/logo-21cutz.png';
-import logoScaffrent from '../assets/img/logo-scaffrent.png';
-import logoHairsupply from '../assets/img/logo-hairsupply28.jpg';
-import photo21cutz from '../assets/img/photo-21cutz-interior.jpg';
-import photoBoyana from '../assets/img/photo-scaffrent-boyana-2.jpg';
 ---
 
 <Base
@@ -21,17 +15,6 @@ import photoBoyana from '../assets/img/photo-scaffrent-boyana-2.jpg';
       <h1>Говорите с хората, които вършат работата.</h1>
       <p>Ние сме малък екип от София. Правим сайтове, профили в Google и реклами за бизнеси. С всеки клиент говорим директно, без посредници.</p>
     </div>
-    <div class="hero-photo">
-      <Picture
-        src={photoBoyana}
-        alt="Обект на Scaff-Rent, наш клиент"
-        formats={['avif', 'webp']}
-        widths={[400, 800]}
-        sizes="(max-width: 759px) 100vw, 440px"
-        loading="eager"
-        class="about-photo"
-      />
-    </div>
   </section>
 
   <section class="principles">
@@ -43,57 +26,6 @@ import photoBoyana from '../assets/img/photo-scaffrent-boyana-2.jpg';
     </div>
   </section>
 
-  <section class="clients">
-    <h2>За кого работим.</h2>
-    <div class="logo-grid">
-      <a href="https://21cutz.com/" class="logo-tile dark-tile">
-        <Image src={logo21cutz} alt="21cutz" width={400} height={200} loading="lazy" class="tile-img tall" />
-      </a>
-      <a href="https://scaff-rent.com/" class="logo-tile narrow-pad">
-        <Image src={logoScaffrent} alt="Scaff-Rent" width={400} height={240} loading="lazy" class="tile-img tallest" />
-      </a>
-      <a href="https://hairsupply28.com/" class="logo-tile">
-        <Image src={logoHairsupply} alt="HairSupply28" width={400} height={184} loading="lazy" class="tile-img mid" />
-      </a>
-      <a href="https://share.google/HMsM5ODVUHr5m9B5t" class="logo-tile">
-        <span class="tile-name">Djidji Stil</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="where">
-    <div class="where-inner">
-      <div class="where-head">
-        <h2>Работим там, където са клиентите.</h2>
-        <p>В бръснарницата, на обекта, в склада.</p>
-      </div>
-      <figure class="fig-wide">
-        <Picture
-          src={photo21cutz}
-          alt="21cutz, ж.к. Гоце Делчев"
-          formats={['avif', 'webp']}
-          widths={[520, 820, 1240]}
-          sizes="(max-width: 760px) 100vw, 45vw"
-          loading="lazy"
-          class="fig-img wide"
-        />
-        <figcaption>21cutz, ж.к. Гоце Делчев, София</figcaption>
-      </figure>
-      <figure class="fig-tall">
-        <Picture
-          src={photoBoyana}
-          alt="Scaff-Rent, обект в Бояна"
-          formats={['avif', 'webp']}
-          widths={[420, 760, 1140]}
-          sizes="(max-width: 760px) 100vw, 32vw"
-          loading="lazy"
-          class="fig-img tall"
-        />
-        <figcaption>Scaff-Rent, обект в Бояна</figcaption>
-      </figure>
-    </div>
-  </section>
-
   <Footer />
 </Base>
 
@@ -101,17 +33,12 @@ import photoBoyana from '../assets/img/photo-scaffrent-boyana-2.jpg';
   .hero {
     max-width: 1440px;
     margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
   }
   .hero-inner {
-    flex: 1 1 560px;
     padding: clamp(56px, 8vw, 128px) clamp(20px, 5vw, 72px);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 48px;
+    gap: 32px;
   }
   h1 {
     font-family: var(--font-display);
@@ -120,30 +47,13 @@ import photoBoyana from '../assets/img/photo-scaffrent-boyana-2.jpg';
     line-height: 0.86;
     letter-spacing: -0.02em;
     margin: 0;
-    max-width: 9ch;
+    max-width: 14ch;
   }
   .hero-inner p {
     margin: 0;
     font-size: 21px;
     line-height: 1.45;
-    max-width: 36ch;
-  }
-  .hero-inner .creds {
-    margin-top: -24px;
-  }
-  .hero-photo {
-    flex: 1 1 360px;
-    min-height: 360px;
-    background: var(--bg-alt);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
-  .hero-photo :global(.about-photo) {
-    width: min(100%, 440px);
-    height: auto;
-    display: block;
+    max-width: 44ch;
   }
   .principles {
     background: var(--dark);
@@ -178,119 +88,5 @@ import photoBoyana from '../assets/img/photo-scaffrent-boyana-2.jpg';
      apart by weight/opacity instead of colour. */
   .principles .accent {
     color: var(--on-ink);
-  }
-  .clients {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: clamp(72px, 8vw, 128px) clamp(20px, 5vw, 72px);
-  }
-  .clients h2 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(40px, 4.4vw, 64px);
-    line-height: 0.95;
-    margin: 0 0 32px;
-  }
-  .logo-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px;
-  }
-  .logo-tile {
-    background: #ffffff;
-    height: 140px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px 28px;
-  }
-  .logo-tile.dark-tile {
-    background: #0a0a0a;
-  }
-  .logo-tile.narrow-pad {
-    padding: 10px 28px;
-  }
-  .tile-name {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 32px;
-    color: var(--text);
-  }
-  .logo-tile :global(.tile-img) {
-    max-width: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-  }
-  .logo-tile :global(.tile-img.tall) {
-    max-height: 100px;
-    /* White lettering on an opaque near-black box; blend the box into the
-       dark tile so it stops reading as a black rectangle. */
-    mix-blend-mode: screen;
-  }
-  .logo-tile :global(.tile-img.tallest) {
-    max-height: 128px;
-  }
-  .logo-tile :global(.tile-img.mid) {
-    max-height: 92px;
-  }
-  .where {
-    background: var(--bg-alt);
-  }
-  .where-inner {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: clamp(72px, 9vw, 144px) clamp(20px, 5vw, 72px);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 32px clamp(24px, 4vw, 64px);
-    align-items: flex-start;
-  }
-  .where-head {
-    flex: 1 1 100%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px 48px;
-    align-items: flex-end;
-    justify-content: space-between;
-    margin-bottom: 24px;
-  }
-  .where-head h2 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(48px, 6vw, 96px);
-    line-height: 0.9;
-    margin: 0;
-    max-width: 10ch;
-  }
-  .where-head p {
-    margin: 0;
-    font-size: 19px;
-    line-height: 1.45;
-    max-width: 32ch;
-  }
-  .fig-wide {
-    flex: 1 1 520px;
-    margin: 0;
-  }
-  .fig-tall {
-    flex: 0 1 380px;
-    flex-grow: 1;
-    margin: clamp(0px, 10vw, 160px) 0 0;
-  }
-  figure :global(.fig-img) {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-  }
-  figure :global(.fig-img.wide) {
-    aspect-ratio: 4 / 3;
-  }
-  figure :global(.fig-img.tall) {
-    aspect-ratio: 3 / 4;
-  }
-  figcaption {
-    margin-top: 12px;
-    font-size: 15px;
   }
 </style>
