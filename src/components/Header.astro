@@ -3,14 +3,14 @@ import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 import CtaButton from './CtaButton.astro';
 
 interface Props {
-  current?: 'home' | 'services' | 'projects' | 'about' | 'contact';
+  current?: 'home' | 'services' | 'how-we-work' | 'about' | 'contact';
 }
 
 const { current } = Astro.props;
 
 const links = [
   { label: 'Услуги', href: '/uslugi/', key: 'services' },
-  { label: 'Проекти', href: '/proekti/', key: 'projects' },
+  { label: 'Как работим', href: '/kak-rabotim/', key: 'how-we-work' },
   { label: 'За нас', href: '/za-nas/', key: 'about' },
   { label: 'Контакт', href: '/kontakt/', key: 'contact' },
 ];

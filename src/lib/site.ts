@@ -11,3 +11,8 @@ export const EMAIL = 'growth@riddle-marketing.com';
 // TODO: set the lead-form endpoint (e.g. a Google Apps Script web app URL).
 // The form on /kontakt/ stays hidden while this is empty.
 export const FORM_ENDPOINT = '';
+// Service area, not a physical address (per owner decision: no address).
+export const SERVICE_AREA = 'Работим в цяла България, онлайн и на място.';
+// TODO: set Riddle Marketing's own Google Business Profile URL.
+// The footer link stays hidden while this is empty.
+export const GBP_URL = '';

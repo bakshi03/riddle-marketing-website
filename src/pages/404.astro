@@ -1,0 +1,71 @@
+---
+// Static 404. Astro serves this for any unmatched path at the configured
+// site root. Kept on-brand: short, one CTA, link home.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CtaButton from '../components/CtaButton.astro';
+---
+
+<Base
+  title="Страницата не е намерена | Riddle Marketing"
+  description="Тази страница не съществува или е преместена. Върнете се в началото или запазете безплатен разговор."
+  noindex
+>
+  <Header />
+
+  <section class="notfound">
+    <p class="eyebrow">404</p>
+    <h1>Тази страница не съществува.</h1>
+    <p class="lead">Възможно е да е преместена или адресът да е сгрешен.</p>
+    <div class="actions">
+      <CtaButton location="404" />
+      <a href="/" class="back">Обратно към началото</a>
+    </div>
+  </section>
+
+  <Footer cta={false} />
+</Base>
+
+<style>
+  .notfound {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(96px, 14vw, 220px) clamp(20px, 5vw, 72px) clamp(96px, 12vw, 192px);
+  }
+  .eyebrow {
+    margin: 0 0 16px;
+    font-size: var(--t-sm);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-70);
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(52px, 7.5vw, 124px);
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    margin: 0;
+    max-width: 14ch;
+  }
+  .lead {
+    margin: 32px 0 0;
+    font-size: 21px;
+    line-height: 1.5;
+    max-width: 44ch;
+  }
+  .actions {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+  }
+  .back {
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

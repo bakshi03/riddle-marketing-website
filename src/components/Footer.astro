@@ -2,7 +2,16 @@
 import { Image } from 'astro:assets';
 import FinalCta from './FinalCta.astro';
 import { HAS_TAGS as hasTags } from '../lib/analytics';
-import { PHONE_DISPLAY, PHONE_HREF, VIBER_URL, BOOKING_URL, CAL_LINK, EMAIL } from '../lib/site';
+import {
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  VIBER_URL,
+  BOOKING_URL,
+  CAL_LINK,
+  EMAIL,
+  SERVICE_AREA,
+  GBP_URL,
+} from '../lib/site';
 import viberLogo from '../assets/img/logo-viber.png';
 
 interface Props {
@@ -11,6 +20,22 @@ interface Props {
   cta?: boolean;
 }
 const { cta = true } = Astro.props;
+
+const services = [
+  { label: 'Сайтове и лендинг страници', href: '/uslugi/sait/' },
+  { label: 'Google бизнес профил', href: '/uslugi/google-biznes-profil/' },
+  { label: 'Реклами в Google', href: '/uslugi/reklami-google/' },
+  { label: 'Facebook и Instagram', href: '/uslugi/reklami-facebook-instagram/' },
+  { label: 'Проследяване и измерване', href: '/uslugi/prosledyavane/' },
+];
+
+const legal = [
+  { label: 'Начало', href: '/' },
+  { label: 'Услуги', href: '/uslugi/' },
+  { label: 'За нас', href: '/za-nas/' },
+  { label: 'Контакт', href: '/kontakt/' },
+  { label: 'Политика за поверителност', href: '/poveritelnost/' },
+];
 ---
 
 {cta && <FinalCta />}
@@ -22,17 +47,23 @@ const { cta = true } = Astro.props;
         <div class="brand-name">Riddle<span>Marketing</span></div>
         <p>Сайтове, профили в Google, реклами и измерване за бизнеси.</p>
       </div>
+      <nav class="footer-nav" aria-label="Услуги">
+        <p class="footer-col-title">Услуги</p>
+        {services.map((s) => <a href={s.href}>{s.label}</a>)}
+      </nav>
       <nav class="footer-nav" aria-label="Долна навигация">
-        <a href="/">Начало</a>
-        <a href="/uslugi/">Услуги</a>
-        <a href="/proekti/">Проекти</a>
-        <a href="/za-nas/">За нас</a>
-        <a href="/kontakt/">Контакт</a>
+        <p class="footer-col-title">Riddle Marketing</p>
+        {legal.map((l) => <a href={l.href}>{l.label}</a>)}
       </nav>
       <div class="footer-contact">
+        <p class="footer-col-title">Контакт</p>
+        <p class="footer-area">{SERVICE_AREA}</p>
         <a href={PHONE_HREF} class="footer-phone">{PHONE_DISPLAY}</a>
         <a href={VIBER_URL}>Пишете ни във Viber</a>
         {EMAIL && <a href={`mailto:${EMAIL}`}>{EMAIL}</a>}
+        {GBP_URL && (
+          <a href={GBP_URL} rel="noopener" target="_blank">Google бизнес профил на Riddle</a>
+        )}
       </div>
     </div>
     <div class="footer-meta">
@@ -96,8 +127,16 @@ const { cta = true } = Astro.props;
     max-width: 34ch;
     color: var(--on-ink-mut);
   }
+  .footer-col-title {
+    margin: 0 0 4px;
+    font-size: var(--t-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--on-ink-mut);
+  }
   .footer-nav {
-    flex: 0 1 180px;
+    flex: 0 1 220px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -119,6 +158,11 @@ const { cta = true } = Astro.props;
     flex-direction: column;
     gap: 10px;
     font-size: var(--t-sm);
+  }
+  .footer-area {
+    margin: 0;
+    color: var(--on-ink-mut);
+    line-height: 1.4;
   }
   .footer-phone {
     font-weight: 700;

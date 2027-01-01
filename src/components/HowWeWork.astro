@@ -7,11 +7,10 @@
 // an IntersectionObserver fallback. Hidden states are gated behind html.js so
 // no-JS visitors always see the full, static diagram.
 const steps = [
-  { t: 'Намират Ви', l: 'В Google, в Maps и в рекламите.' },
-  { t: 'Доверяват Ви се', l: 'Истински снимки, отзиви и бърз сайт.' },
-  { t: 'Свързват се с Вас', l: 'Обаждане, Viber или записан час.' },
-  { t: 'Измерваме', l: 'Виждате откъде идва всеки клиент.' },
-  { t: 'Подобряваме', l: 'Местим бюджета към това, което носи клиенти.' },
+  { t: 'Безплатен разговор', l: 'Опознаваме бизнеса Ви и казваме честно откъде да започнете.' },
+  { t: 'Ясен план', l: 'Оферта само за това, което Ви трябва — без пакети.' },
+  { t: 'Поемаме настройката', l: 'Срокът зависи от обхвата — казваме Ви го на разговора, не изненадваме.' },
+  { t: 'Следим и подобряваме', l: 'Виждате резултатите на живо и местим бюджета там, където работи.' },
 ];
 // Node coordinates on a 200x200 ring (r=58), from the top, clockwise.
 const nodes = steps.map((_, i) => {
@@ -25,7 +24,7 @@ const nodes = steps.map((_, i) => {
     <div class="how-head">
       <p class="eyebrow" data-reveal>Как работим</p>
       <h2 data-reveal>Затваряме кръга.</h2>
-      <p class="how-sub" data-reveal>Всичко работи като една система — ако един компонент не е направен както трябва, влияе върху резултатите, затова взимаме всичко под свой контрол.</p>
+      <p class="how-sub" data-reveal>Поемаме цялата настройка. От Вас трябва само един разговор и одобрение на плана — остатъкът е наша работа.</p>
     </div>
 
     <!-- Desktop: ring -->
@@ -170,12 +169,12 @@ const nodes = steps.map((_, i) => {
     color: var(--ink-70);
     line-height: 1.35;
   }
-  /* placement around the ring (node %: computed from r=58 in a 200 box) */
-  .rs-0 { left: 50%; top: -8%; transform: translateX(-50%); text-align: center; align-items: center; }
-  .rs-1 { left: 80%; top: 30%; text-align: left; }
-  .rs-2 { left: 69%; top: 75%; text-align: left; }
-  .rs-3 { right: 69%; top: 75%; text-align: right; align-items: flex-end; }
-  .rs-4 { right: 80%; top: 30%; text-align: right; align-items: flex-end; }
+  /* placement around the ring: 4 steps sit at top / right / bottom / left,
+     matching the node trig above (angles 0°, 90°, 180°, 270°). */
+  .rs-0 { left: 50%; top: -10%; transform: translateX(-50%); text-align: center; align-items: center; }
+  .rs-1 { left: 76%; top: 50%; transform: translateY(-50%); text-align: left; }
+  .rs-2 { left: 50%; top: 106%; transform: translateX(-50%); text-align: center; align-items: center; }
+  .rs-3 { right: 76%; top: 50%; transform: translateY(-50%); text-align: right; align-items: flex-end; }
 
   /* drawn state (JS adds .is-drawn; no-JS stays fully visible) */
   html.js .ring-wrap .ring-fg {

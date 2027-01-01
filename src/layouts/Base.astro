@@ -25,26 +25,97 @@ interface Props {
   ogImage?: string;
   /** Keep the page out of search results (e.g. the booking thank-you page). */
   noindex?: boolean;
+  /**
+   * Breadcrumb trail for this page, root first (e.g. [{ name: 'Начало', path: '/' },
+   * { name: 'Услуги', path: '/uslugi/' }, { name: 'Сайт и лендинг страници', path: Astro.url.pathname }]).
+   * Omit on the homepage — a single root page doesn't need a trail.
+   */
+  breadcrumbs?: { name: string; path: string }[];
+  /**
+   * FAQ entries to publish as FAQPage structured data. Only entries with a
+   * confirmed answer (`a`) are included — unanswered placeholders never ship.
+   */
+  faqItems?: { q: string; a?: string | null }[];
+  /** Lightweight Service schema for a service page; references the one
+   * LocalBusiness entity (declared on the homepage) via its stable @id. */
+  service?: { name: string; description: string };
 }
 
-const { title, description, ogImage: ogImageOverride, noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  ogImage: ogImageOverride,
+  noindex = false,
+  breadcrumbs,
+  faqItems,
+  service,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImageOverride ?? ogImage.src, Astro.site);
 const hasOgSize = !ogImageOverride;
 
 import { GTM_ID, GA4_ID } from '../lib/analytics';
+import { PHONE_TEL, GBP_URL } from '../lib/site';
 
-const jsonLd = {
+// Stable @id for the one LocalBusiness entity, shared by every page that
+// needs to reference it (per-page Service schema's `provider`). Decision
+// #2 (constitution): service area, not a postal address — no PostalAddress
+// here, ever.
+const businessId = new URL('/#business', Astro.site).toString();
+const isHome = Astro.url.pathname === '/';
+
+// One full LocalBusiness block, declared once on the homepage only (Local
+// SEO → Schema). Every other page's Service schema references it by @id
+// instead of repeating it.
+const localBusinessJsonLd = isHome && {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': 'ProfessionalService',
+  '@id': businessId,
   name: 'Riddle Marketing',
-  url: 'https://riddle-marketing.com',
-  telephone: '+359897853219',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'София',
-    addressCountry: 'BG',
-  },
+  url: new URL('/', Astro.site).toString(),
+  telephone: PHONE_TEL,
+  areaServed: { '@type': 'Country', name: 'България' },
+  // Only a real, confirmed profile URL — never invented. GBP_URL is empty
+  // in src/lib/site.ts until the owner supplies it, so this is gated.
+  ...(GBP_URL ? { sameAs: [GBP_URL] } : {}),
+};
+
+// Lightweight Service schema per service page (Local SEO → Schema):
+// serviceType + provider reference + areaServed, nothing invented.
+const serviceJsonLd = service && {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: service.name,
+  description: service.description,
+  provider: { '@id': businessId },
+  areaServed: { '@type': 'Country', name: 'България' },
+  url: canonical.toString(),
+};
+
+// FAQPage from the page's own FAQ data — answers only, no placeholders.
+const answeredFaq = (faqItems ?? []).filter(
+  (item): item is { q: string; a: string } => !!item.a
+);
+const faqJsonLd = answeredFaq.length > 0 && {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: answeredFaq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+// BreadcrumbList for inner pages.
+const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.name,
+    item: new URL(b.path, Astro.site).toString(),
+  })),
 };
 ---
 
@@ -84,7 +155,26 @@ const jsonLd = {
     }
     <meta property="og:locale" content="bg_BG" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {
+      localBusinessJsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} />
+      )
+    }
+    {
+      serviceJsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(serviceJsonLd)} />
+      )
+    }
+    {
+      faqJsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+      )
+    }
+    {
+      breadcrumbJsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+      )
+    }
     {
       (GTM_ID || GA4_ID) && (
         <script
