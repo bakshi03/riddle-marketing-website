@@ -42,7 +42,7 @@ const contrast = [
           <a href={dashboard.src} class="rep-zoom" aria-label="Отворете таблото в пълен размер">
             <Picture
               src={dashboard}
-              alt="Табло на живо: разходи, кликове и конверсии от рекламите"
+              alt="Примерен изглед на таблото за проследяване"
               formats={['avif', 'webp']}
               widths={[760, 1200, 1800]}
               sizes="(max-width: 1440px) 95vw, 1296px"
@@ -50,7 +50,7 @@ const contrast = [
               class="rep-img"
             />
           </a>
-          <figcaption>Табло на живо на клиент. Имената на кампаниите са скрити.</figcaption>
+          <figcaption>Примерен изглед на таблото за проследяване.</figcaption>
         </figure>
       )
     }
@@ -117,7 +117,9 @@ const contrast = [
     border-top-color: rgba(26, 26, 23, 0.3);
   }
   .rep-col.ours {
-    border-left: 4px solid var(--accent);
+    /* Emphasis column — kept distinct via weight + a neutral ink rule.
+       The yellow --accent is reserved for the primary CTA only. */
+    border-left: 4px solid var(--ink);
     padding-left: clamp(16px, 2vw, 28px);
   }
   .rep-shot {
